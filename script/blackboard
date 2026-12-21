@@ -1,0 +1,691 @@
+#!/usr/bin/env python3
+"""Render content/*.md into Blackboard-ready HTML and push it.
+
+    script/blackboard pages     the content pages listed in blackboard.json
+    script/blackboard link      the "Web syllabus" external link
+    script/blackboard all       both
+    --print                     write the HTML locally, push nothing
+    --hidden                    push the documents unavailable to students
+
+Blackboard is an OUTPUT, like the Pages site and the PDF. The vault is the
+source. Editing a generated document inside Blackboard means the next push
+overwrites it.
+
+Auth is your logged-in browser session, driven through agent-browser. Fitchburg
+does not hand instructors an API key, so there is no token to use. Log in first
+with
+
+    agent-browser open --headed https://blackboard.fitchburgstate.edu
+
+The session lasts 8 hours (BbRouter carries timeout:28800), so in practice this
+is once per working day, not once per push.
+
+Writes additionally need Blackboard's XSRF token, which lives in the HttpOnly
+BbRouter cookie where page JavaScript cannot reach it. `xsrf()` below reads it
+with `agent-browser cookies get` and extracts only that one field; the rest of
+the cookie jar is never printed or stored. That command needs an allow rule:
+
+    Bash(agent-browser cookies get:*)
+
+Prefer allowing this script instead -- Bash(script/blackboard:*) -- so the
+approval is "publish to Blackboard" rather than "read every session cookie".
+"""
+
+import argparse
+import base64
+import html
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import urljoin
+
+VAULT = Path(__file__).resolve().parent.parent
+CONFIG = VAULT / "blackboard.json"
+API = "/learn/api/public/v1"
+
+
+def build_site():
+    out = Path(tempfile.mkdtemp())
+    q = VAULT / ".quartz"
+    subprocess.run(["npm", "run", "install-plugins"], cwd=q, check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["node", "./quartz/bootstrap-cli.mjs", "build",
+                    "-d", "../content", "-o", str(out)], cwd=q, check=True,
+                   stdout=subprocess.DEVNULL)
+    return out
+
+
+def xsrf():
+    """Blackboard's XSRF token, from the BbRouter cookie.
+
+    Every write is 403 "This request is not associated with a valid session"
+    without it. BbRouter is HttpOnly, so document.cookie cannot see it and the
+    token has to come from the browser's own cookie jar. Only the xsrf field is
+    returned; nothing else from the jar is kept, printed or logged.
+    """
+    r = subprocess.run(["agent-browser", "cookies", "get"],
+                       capture_output=True, text=True, timeout=60)
+    m = re.search(r"BbRouter=[^\n]*?xsrf:([0-9a-fA-F-]{36})", r.stdout)
+    if not m:
+        sys.exit("no Blackboard session found. Log in first:\n"
+                 "  agent-browser open --headed <base_url>")
+    return m.group(1)
+
+
+def goto_api(cfg):
+    """Park the browser on a raw API URL before evaluating anything.
+
+    Two reasons, both of which cost time to find. fetch() needs to be on the
+    Blackboard origin or it silently talks to whatever page was last open. And
+    the Ultra SPA monkey-patches window.fetch AND XMLHttpRequest: a relative
+    URL passed to fetch on an /ultra/* page is rewritten and comes back as an
+    S3 "NoSuchKey" XML error, which reads exactly like a missing endpoint. A
+    raw API URL serves plain JSON with no SPA bundle, so both wrappers are
+    absent.
+    """
+    url = f"{cfg['base_url']}{API}/courses/{cfg['course_id']}?fields=id"
+    subprocess.run(["agent-browser", "open", url],
+                   capture_output=True, text=True, timeout=120)
+
+
+def browser_eval(js):
+    r = subprocess.run(["agent-browser", "eval", js, "--json"],
+                       capture_output=True, text=True, timeout=180)
+    if r.returncode != 0:
+        sys.exit(f"agent-browser failed:\n{r.stderr[:400]}")
+    try:
+        return json.loads(json.loads(r.stdout)["data"]["result"])
+    except Exception:
+        sys.exit(f"unexpected agent-browser output:\n{r.stdout[:400]}")
+
+
+def transform(page_html, cfg, source):
+    """Article HTML -> HTML for Blackboard.
+
+    Much lighter than the Canvas equivalent. Blackboard's REST write path does
+    essentially no sanitising, unlike pasting into its WYSIWYG: h2, p, ul/li,
+    blockquote, div, img, iframe, pre/code, table, hr, section and id/class/
+    data-* attributes all round-trip intact. So this only strips Quartz's own
+    chrome and fixes URLs.
+    """
+    m = re.search(r"<article[^>]*>(.*?)</article>", page_html, re.S)
+    if not m:
+        sys.exit("no <article> in the built page")
+    a = m.group(1)
+    notes = []
+
+    # Quartz chrome, not content.
+    a, n = re.subn(r'<svg[^>]*class="external-icon".*?</svg>', "", a, flags=re.S)
+    if n:
+        notes.append(f"removed {n} external-link icons")
+
+    # Quartz puts a "#" permalink beside every heading. It carries an inline
+    # SVG and points at an on-page anchor, neither of which means anything in
+    # a Blackboard document. Drop the whole <a>, not just the icon, or each
+    # heading keeps a stray empty link.
+    a, n = re.subn(r'<a role="anchor".*?</a>', "", a, flags=re.S)
+    if n:
+        notes.append(f"removed {n} heading anchor links")
+
+    # Font Awesome icons are glyphs from an @font-face in custom.scss, which
+    # only the Pages site loads. Nothing carries that stylesheet into a
+    # Blackboard document, so an <i> arrives with no glyph and leaves an empty
+    # <a> with nothing to click. Each tag names itself in aria-label, so use
+    # that as the link text. Same reasoning as script/canvas in
+    # marlboro-digital-culture; icons are a Pages-only affordance.
+    def icon_to_label(mo):
+        t = re.search(r'aria-label="([^"]+)"', mo.group(0))
+        return t.group(1) if t else ""
+
+    a, n = re.subn(r'<i\b[^>]*class="fa-[^"]*"[^>]*>\s*</i>', icon_to_label, a)
+    if n:
+        notes.append(f"replaced {n} Font Awesome icons with their labels")
+
+    # Relative URLs would resolve against blackboard.fitchburgstate.edu, so
+    # point them at the published site. Matching only "./" would miss bare
+    # relatives like "img/x.png". Resolve against the page's own URL, not the
+    # site root: from agendas/w4, "./w3" means agendas/w3 and "../pdf" the root.
+    page_url = cfg["site_url"].rstrip("/") + "/" + source
+    a, n = re.subn(r'(src|href)="(?!https?:|mailto:|data:|#|/)([^"]+)"',
+                   lambda mo: f'{mo.group(1)}="{urljoin(page_url, mo.group(2))}"', a)
+    if n:
+        notes.append(f"absolutised {n} relative URLs")
+
+    # Quartz's wrapper div carries site styling that means nothing here.
+    a = re.sub(r'^\s*<div class="markdown-preview-view[^"]*">', "", a).rstrip()
+    if a.endswith("</div>"):
+        a = a[: -len("</div>")]
+
+    # Blackboard writes no styling of its own into REST-written content, so an
+    # unstyled document renders at its small default. The hand-pasted FA25
+    # syllabus only looked right because Blackboard's editor had stamped
+    # font-family/font-size onto all 135 of its spans. One wrapper does the
+    # same job for size, which inherits: measured on a live page, p and li
+    # under this div compute to 18.67px, exactly the 14pt FA25 used.
+    #
+    # font_family is deliberately unset. Blackboard's own CSS sets a family on
+    # p/li/h2 with higher specificity, so an inherited one is ignored and the
+    # text stays Open Sans, its interface font. Overriding that would mean
+    # inline styles on every element, which is the span soup FA25 is made of.
+    # Set font_family in blackboard.json only if you accept that trade.
+    family = cfg.get("font_family", "")
+    size = cfg.get("font_size", "14pt")
+    if family or size:
+        style = "; ".join(x for x in
+                          (f"font-family: {family}" if family else "",
+                           f"font-size: {size}" if size else "") if x)
+        a = f'<div style="{style};">\n{a.strip()}\n</div>'
+        notes.append(f"wrapped in {size}" + (f" {family.split(',')[0]}" if family else ""))
+
+    return a.strip(), notes
+
+
+def children(cfg, folder):
+    """Existing items in the target folder, by title.
+
+    Matched on title rather than a remembered id so a document edited or moved
+    in the Blackboard UI is still found instead of being duplicated.
+    """
+    js = f"""
+(async () => {{
+  const r = await fetch({json.dumps(cfg['base_url'] + API)}
+    + '/courses/{cfg["course_id"]}/contents/{folder}/children?limit=200',
+    {{credentials:'same-origin', headers:{{Accept:'application/json'}}}});
+  if (r.status !== 200) return JSON.stringify({{error:r.status}});
+  const j = await r.json();
+  return JSON.stringify({{items:(j.results||[]).map(c => ({{id:c.id, title:c.title}}))}});
+}})()
+"""
+    res = browser_eval(js)
+    if "error" in res:
+        sys.exit(f"could not list the folder (HTTP {res['error']}). Logged in?")
+    # Blackboard stores titles HTML-escaped and hands them back that way, so a
+    # title containing & comes back as &amp; and never matches the raw title we
+    # sent. That silently turns every push into a create, duplicating the page.
+    # Unescape before matching. Only titles with entities were affected, which
+    # is why this went unnoticed on the other five pages.
+    found = {}
+    dupes = {}
+    for c in res["items"]:
+        t = html.unescape(c["title"])
+        if t in found:
+            dupes.setdefault(t, [found[t]]).append(c["id"])
+        else:
+            found[t] = c["id"]
+    # Refuse rather than guess. With two items sharing a title there is no way
+    # to tell which one students are looking at, and picking wrong silently
+    # updates the invisible copy while the live one goes stale. Deleting is a
+    # judgement call about published content, so it stays a human action.
+    if dupes:
+        lines = "\n".join(f"  {t}\n    {'  '.join(ids)}" for t, ids in dupes.items())
+        sys.exit("duplicate titles in the target folder; delete the extras in "
+                 f"Blackboard before pushing:\n{lines}")
+    return found
+
+
+def push_document(cfg, token, folder, title, html, existing, publish, position):
+    """Create or update one document. PATCH when it is already there.
+
+    position is sent every time, not just on create. Blackboard appends a new
+    item at the end of the folder, so a document that gets recreated (after a
+    delete, or a retitle) silently moves to the bottom and the folder no longer
+    opens on the syllabus. Ordering therefore comes from blackboard.json rather
+    than from creation order.
+    """
+    b64 = base64.b64encode(html.encode()).decode()
+    hit = existing.get(title)
+    avail = "Yes" if publish else "No"
+    js = f"""
+(async () => {{
+  const body = new TextDecoder().decode(Uint8Array.from(atob({json.dumps(b64)}), c => c.charCodeAt(0)));
+  const B = {json.dumps(cfg['base_url'] + API)};
+  const H = {{'Content-Type':'application/json','Accept':'application/json',
+              'X-Blackboard-XSRF':{json.dumps(token)}}};
+  const payload = JSON.stringify({{title:{json.dumps(title)}, body: body,
+    position:{position},
+    availability:{{available:{json.dumps(avail)}}},
+    contentHandler:{{id:'resource/x-bb-document'}}}});
+  const hit = {json.dumps(hit)};
+  const r = hit
+    ? await fetch(B + '/courses/{cfg["course_id"]}/contents/' + hit,
+        {{method:'PATCH', credentials:'same-origin', headers:H, body:payload}})
+    : await fetch(B + '/courses/{cfg["course_id"]}/contents/{folder}/children',
+        {{method:'POST', credentials:'same-origin', headers:H, body:payload}});
+  const t = await r.text();
+  let id = null; try {{ id = JSON.parse(t).id; }} catch(e) {{}}
+  return JSON.stringify({{status:r.status, sent:body.length, id:id,
+                          action: hit ? 'updated' : 'created',
+                          err: r.ok ? null : t.slice(0,200)}});
+}})()
+"""
+    return browser_eval(js)
+
+
+def push_link(cfg, token, existing, position):
+    """The external link back to the Pages site, as FA25 had it."""
+    title = cfg["link_title"]
+    hit = existing.get(title)
+    js = f"""
+(async () => {{
+  const B = {json.dumps(cfg['base_url'] + API)};
+  const H = {{'Content-Type':'application/json','Accept':'application/json',
+              'X-Blackboard-XSRF':{json.dumps(token)}}};
+  const payload = JSON.stringify({{title:{json.dumps(title)},
+    position:{position},
+    availability:{{available:'Yes'}},
+    contentHandler:{{id:'resource/x-bb-externallink', url:{json.dumps(cfg['site_url'])}}}}});
+  const hit = {json.dumps(hit)};
+  const r = hit
+    ? await fetch(B + '/courses/{cfg["course_id"]}/contents/' + hit,
+        {{method:'PATCH', credentials:'same-origin', headers:H, body:payload}})
+    : await fetch(B + '/courses/{cfg["course_id"]}/contents/{cfg["folder_id"]}/children',
+        {{method:'POST', credentials:'same-origin', headers:H, body:payload}});
+  const t = await r.text();
+  return JSON.stringify({{status:r.status, action: hit ? 'updated' : 'created',
+                          err: r.ok ? null : t.slice(0,200)}});
+}})()
+"""
+    return browser_eval(js)
+
+
+# Cookies Blackboard itself needs. The browser jar also holds cookies for other
+# services reached through Blackboard (Watermark/EvaluationKIT among them), and
+# `agent-browser cookies get` reports no domains, so sending the whole jar would
+# hand one vendor another's session. Send only these.
+SESSION_COOKIES = ("BbRouter", "JSESSIONID", "AWSALB", "AWSALBCORS")
+
+
+def curl_config(token):
+    """A curl --config file carrying the session cookie and XSRF header.
+
+    The bytes cannot go through the browser. Chrome refuses an HTTPS page's
+    fetch to http://127.0.0.1 and hangs rather than erroring, even with the
+    Private Network Access opt-in headers, and one of these scans is 17.9MB so
+    passing it through the eval argument is far past ARG_MAX. curl it is, the
+    same shape as script/canvas.
+
+    A config file rather than argv: command lines are visible to every process
+    on the machine via ps, and this carries a live session. Written 0600 into a
+    temp dir the caller deletes.
+    """
+    r = subprocess.run(["agent-browser", "cookies", "get"],
+                       capture_output=True, text=True, timeout=60)
+    jar = dict(l.split("=", 1) for l in r.stdout.splitlines() if "=" in l)
+    cookie = "; ".join(f"{k}={jar[k]}" for k in SESSION_COOKIES if k in jar)
+    if "BbRouter" not in jar:
+        sys.exit("no Blackboard session found. Log in first:\n"
+                 "  agent-browser open --headed <base_url>")
+    d = Path(tempfile.mkdtemp())
+    f = d / "curlrc"
+    f.write_text(f'header = "Cookie: {cookie}"\n'
+                 f'header = "X-Blackboard-XSRF: {token}"\n')
+    f.chmod(0o600)
+    return d, f
+
+
+def upload_pdf(cfg, cfgfile, path):
+    """POST one PDF to /uploads and return the upload id Blackboard assigns."""
+    r = subprocess.run(
+        ["curl", "-sS", "--config", str(cfgfile), "-X", "POST",
+         "-F", f"file=@{path}", f"{cfg['base_url']}{API}/uploads"],
+        capture_output=True, text=True, timeout=900)
+    try:
+        return json.loads(r.stdout)
+    except Exception:
+        return {"error": (r.stdout or r.stderr)[:300]}
+
+
+def is_tracked(path):
+    """Tracked files publish to Pages; gitignored ones must live in Blackboard.
+
+    That mirrors the copyright split. Own work such as the syllabus is committed
+    and served from the public site; third-party scans are excluded from git and
+    belong behind institutional login.
+    """
+    r = subprocess.run(["git", "ls-files", "--error-unmatch", str(path)],
+                       cwd=VAULT, capture_output=True, text=True)
+    return r.returncode == 0
+
+
+def content_url(cfg, content_id):
+    """The durable, login-gated URL for a content item.
+
+    Unauthenticated this serves Blackboard's error page rather than the file,
+    so it can be linked from the public Pages site without exposing the scan.
+    """
+    return (f"{cfg['base_url']}/webapps/blackboard/execute/displayIndividualContent"
+            f"?course_id={cfg['course_id']}&content_id={content_id}")
+
+
+def attach_file(cfg, token, name, upload_id):
+    """Turn an upload id into a file content item, and report what it exposes.
+
+    An upload id is not a link. Attaching it to a content item is what puts the
+    bytes into Course Files and gives them a durable URL to reference.
+    """
+    folder = cfg.get("files_folder_id") or cfg["folder_id"]
+    js = f"""
+(async () => {{
+  const B = {json.dumps(cfg['base_url'] + API)};
+  const H = {{'Content-Type':'application/json','Accept':'application/json',
+              'X-Blackboard-XSRF':{json.dumps(token)}}};
+  const r = await fetch(B + '/courses/{cfg["course_id"]}/contents/{folder}/children', {{
+    method:'POST', credentials:'same-origin', headers:H,
+    body: JSON.stringify({{title:{json.dumps(name)},
+      availability:{{available:'Yes'}},
+      contentHandler:{{id:'resource/x-bb-file',
+                      file:{{uploadId:{json.dumps(upload_id)}}}}}}})}});
+  const t = await r.text();
+  return JSON.stringify({{status:r.status, body:t.slice(0,1500)}});
+}})()
+"""
+    return browser_eval(js)
+
+
+def existing_files(cfg):
+    """File items already in the files folder, by title."""
+    folder = cfg.get("files_folder_id") or cfg["folder_id"]
+    js = f"""
+(async () => {{
+  const r = await fetch({json.dumps(cfg['base_url'] + API)}
+    + '/courses/{cfg["course_id"]}/contents/{folder}/children?limit=200',
+    {{credentials:'same-origin', headers:{{Accept:'application/json'}}}});
+  if (r.status !== 200) return JSON.stringify({{error:r.status}});
+  const j = await r.json();
+  return JSON.stringify({{items:(j.results||[]).map(c => ({{id:c.id, title:c.title}}))}});
+}})()
+"""
+    res = browser_eval(js)
+    if "error" in res:
+        sys.exit(f"could not list the files folder (HTTP {res['error']})")
+    return {html.unescape(c["title"]): c["id"] for c in res["items"]}
+
+
+def host_pdfs(cfg):
+    """Move gitignored reading PDFs into Blackboard and relink the vault.
+
+    Gitignored PDFs never reach the Pages site, so a relative link to one 404s
+    for everyone. Uploading them here and rewriting the markdown to the
+    Blackboard URL fixes both outputs at once: the vault stays the single
+    source of truth, the Pages site links out to a login-gated file rather than
+    hosting a third-party scan, and Blackboard students get the reading.
+
+    Tracked PDFs are left alone. Those are our own work, published openly, and
+    a relative link to them is correct.
+    """
+    md = sorted(VAULT.glob("content/**/*.md"))
+    wanted = {}
+    paths = {}
+    for f in md:
+        text = f.read_text()
+        # PDFs sit under content/pdf/; zips are linked relative to their page.
+        for href in (re.findall(r"\]\(((?:\./)?pdf/[^)]+\.pdf)\)", text)
+                     + re.findall(r"\]\(((?:\./|\.\./)*[^)/\s:]+\.zip)\)", text)):
+            local = (f.parent / href).resolve()
+            # A page in a subfolder such as class-pages/ writes pdf/x.pdf, but
+            # the file lives in content/pdf/, not class-pages/pdf/. Without
+            # this fallback those links were silently skipped.
+            if not local.exists() and href.lstrip("./").startswith("pdf/"):
+                local = (VAULT / "content" / href.lstrip("./")).resolve()
+            if local.exists() and not is_tracked(local):
+                wanted.setdefault(local.name, []).append((f, href))
+                paths[local.name] = local
+    if not wanted:
+        print("no gitignored PDFs or zips linked from the vault; nothing to host")
+        return
+
+    goto_api(cfg)
+    token = xsrf()
+    have = existing_files(cfg)
+    urls = {}
+    d, curlrc = curl_config(token)
+    try:
+        for name in sorted(wanted):
+            if name in have:
+                urls[name] = content_url(cfg, have[name])
+                print(f"already hosted  {name}")
+                continue
+            path = paths[name]
+            mb = path.stat().st_size / 1048576
+            up = upload_pdf(cfg, curlrc, path)
+            if "id" not in up:
+                sys.exit(f"upload failed for {name}: {up}")
+            res = attach_file(cfg, token, name, up["id"])
+            if res["status"] not in (200, 201):
+                sys.exit(f"attach failed for {name}: {res}")
+            cid = json.loads(res["body"])["id"]
+            urls[name] = content_url(cfg, cid)
+            print(f"uploaded        {name} ({mb:.1f} MB) -> {cid}")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+    # Rewrite the vault so both outputs use the Blackboard URL.
+    for name, links in wanted.items():
+        for f, href in set(links):
+            s = f.read_text()
+            s2 = s.replace("](" + href + ")", "](" + urls[name] + ")")
+            if s2 != s:
+                f.write_text(s2)
+                print(f"relinked        {name} in {f.relative_to(VAULT)}")
+
+
+def make_folder(cfg, token, title):
+    """Create a visible top-level folder, which Blackboard shows in the course
+    menu. Returns its id for blackboard.json. Run once per folder."""
+    js = f"""
+(async () => {{
+  const r = await fetch({json.dumps(cfg['base_url'] + API)} + '/courses/{cfg["course_id"]}/contents',
+    {{method:'POST', credentials:'same-origin',
+      headers:{{'Content-Type':'application/json','Accept':'application/json',
+               'X-Blackboard-XSRF':{json.dumps(token)}}},
+      body:JSON.stringify({{title:{json.dumps(title)}, availability:{{available:'Yes'}},
+                           contentHandler:{{id:'resource/x-bb-folder'}}}})}});
+  const t = await r.text();
+  let id = null; try {{ id = JSON.parse(t).id; }} catch(e) {{}}
+  return JSON.stringify({{status:r.status, id:id, err: r.ok ? null : t.slice(0,200)}});
+}})()
+"""
+    return browser_eval(js)
+
+
+def status(cfg):
+    """Report what students actually see, without trusting the Blackboard UI.
+
+    Blackboard hides a great deal behind Edit Mode, collapsed panels and carets,
+    so "is this visible?" is genuinely hard to answer by looking. The API does
+    not care about any of that, and answers both gates at once: whether the
+    course is open, and whether each item is available.
+    """
+    goto_api(cfg)
+    js = f"""
+(async () => {{
+  const B = {json.dumps(cfg['base_url'] + API)};
+  const g = async u => (await fetch(B + u, {{credentials:'same-origin'}})).json();
+  const c = await g('/courses/{cfg["course_id"]}');
+  let term = null;
+  if (c.termId) term = await g('/terms/' + c.termId);
+  const folders = {json.dumps([cfg["folder_id"], cfg.get("files_folder_id") or cfg["folder_id"]]
+                               + ([cfg["agendas_folder_id"]] if cfg.get("agendas_folder_id") else []))};
+  const out = {{}};
+  for (const f of [...new Set(folders)]) {{
+    const j = await g('/courses/{cfg["course_id"]}/contents/' + f + '/children?limit=200');
+    out[f] = (j.results||[]).map(i => ({{p:i.position, t:i.title,
+      a:i.availability && i.availability.available,
+      h:(i.contentHandler && i.contentHandler.id || '').replace('resource/x-bb-','')}}))
+      .sort((x,y) => x.p - y.p);
+  }}
+  return JSON.stringify({{course:c.availability, term: term && {{name:term.name,
+    avail:term.availability && term.availability.available,
+    dur:term.availability && term.availability.duration}}, folders:out}});
+}})()
+"""
+    r = browser_eval(js)
+    ca = (r["course"] or {}).get("available")
+    print(f"course availability: {ca}")
+    open_now = ca == "Yes"
+    if r.get("term"):
+        t = r["term"]
+        d = t.get("dur") or {}
+        print(f"term: {t['name']} available={t['avail']} "
+              f"{d.get('start','')[:10]} to {d.get('end','')[:10]}")
+        if ca == "Term":
+            import datetime
+            now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            open_now = (t["avail"] == "Yes"
+                        and d.get("start", "") <= now <= d.get("end", "z"))
+    print(f"students can reach the course: {'yes' if open_now else 'NO'}\n")
+    names = {cfg["folder_id"]: "syllabus folder",
+             (cfg.get("files_folder_id") or cfg["folder_id"]): "files folder",
+             cfg.get("agendas_folder_id"): "agendas folder"}
+    for fid, items in r["folders"].items():
+        print(f"{names.get(fid, fid)} ({fid})")
+        for i in items:
+            seen = "visible" if (open_now and i["a"] == "Yes") else "hidden"
+            print(f"  {i['p']:>2}  {seen:<8} {i['h']:<12} {html.unescape(i['t'])}")
+        print()
+
+
+def delete_ids(cfg, token, ids):
+    """Delete specific content items by id, after showing what they are.
+
+    Addressed by id, never by title: a title can match two items, which is how
+    the duplicate this exists to clean up got created in the first place. The
+    ids have to come from a human reading the folder listing, so there is no
+    path where the script picks a victim on its own.
+    """
+    js = f"""
+(async () => {{
+  const B = {json.dumps(cfg['base_url'] + API)};
+  const H = {{'X-Blackboard-XSRF':{json.dumps(token)}}};
+  const out = [];
+  for (const id of {json.dumps(ids)}) {{
+    const g = await fetch(B + '/courses/{cfg["course_id"]}/contents/' + id,
+      {{credentials:'same-origin'}});
+    if (g.status !== 200) {{ out.push({{id:id, status:g.status, title:null}}); continue; }}
+    const j = await g.json();
+    const d = await fetch(B + '/courses/{cfg["course_id"]}/contents/' + id,
+      {{method:'DELETE', credentials:'same-origin', headers:H}});
+    out.push({{id:id, status:d.status, title:j.title,
+               avail:j.availability && j.availability.available}});
+  }}
+  return JSON.stringify({{results:out}});
+}})()
+"""
+    return browser_eval(js)["results"]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("target", nargs="?", default="pages",
+                    choices=["pages", "link", "all", "files", "status", "delete", "folder"])
+    ap.add_argument("--print", action="store_true", dest="only_print",
+                    help="write the HTML locally and push nothing")
+    ap.add_argument("--hidden", action="store_true",
+                    help="push the documents unavailable to students")
+    ap.add_argument("--ids", nargs="+", metavar="ID",
+                    help="content ids for `delete`, from the folder listing")
+    ap.add_argument("--title", help="folder title for `folder`")
+    args = ap.parse_args()
+
+    if not CONFIG.exists():
+        sys.exit(f"missing {CONFIG.name}")
+    cfg = json.loads(CONFIG.read_text())
+
+    if args.target == "status":
+        status(cfg)
+        return
+
+    if args.target == "files":
+        host_pdfs(cfg)
+        return
+
+    if args.target == "delete":
+        if not args.ids:
+            sys.exit("delete needs --ids; get them from the folder listing")
+        goto_api(cfg)
+        for r in delete_ids(cfg, xsrf(), args.ids):
+            if r["status"] in (200, 204):
+                print(f"deleted {r['id']}  {r['title']!r} (was available: {r['avail']})")
+            else:
+                print(f"FAILED  {r['id']}  HTTP {r['status']}")
+        return
+
+    if args.target == "folder":
+        if not args.title:
+            sys.exit("folder needs --title")
+        goto_api(cfg)
+        r = make_folder(cfg, xsrf(), args.title)
+        if r["status"] not in (200, 201):
+            sys.exit(f"HTTP {r['status']} {r.get('err')}")
+        print(f"created folder {args.title!r}: {r['id']}")
+        return
+
+    out = build_site()
+    # Each group is a folder and the pages that go in it, in order. Agendas
+    # get their own top-level folder, which Blackboard shows in the course menu.
+    groups = [(cfg["folder_id"], cfg["pages"])]
+    if cfg.get("agendas"):
+        groups.append((cfg["agendas_folder_id"], cfg["agendas"]))
+    if cfg.get("sigs"):
+        groups.append((cfg["sigs_folder_id"], cfg["sigs"]))
+
+    rendered = {}
+    for _, pages in groups:
+        for page in pages:
+            src = out / page["source"] / "index.html"
+            if not src.exists():
+                src = out / f"{page['source']}.html"
+            if not src.exists():
+                sys.exit(f"built page not found for {page['source']}")
+            html, notes = transform(src.read_text(), cfg, page["source"])
+            rendered[page["title"]] = html
+            for n in notes:
+                print(f"  {page['source']}: {n}")
+
+    if args.only_print:
+        for _, pages in groups:
+            for page in pages:
+                dest = VAULT / f"blackboard-{page['source'].replace('/', '-')}.html"
+                dest.write_text(rendered[page["title"]])
+                print(f"wrote {dest.name} ({len(rendered[page['title']])} bytes)")
+        return
+
+    goto_api(cfg)
+    token = xsrf()
+    existing = children(cfg, cfg["folder_id"])
+
+    if args.target in ("pages", "all"):
+        for folder, pages in groups:
+            in_folder = existing if folder == cfg["folder_id"] else children(cfg, folder)
+            for pos, page in enumerate(pages):
+                # Visible by default: pages are checked on the dev server before
+                # they get here, and a hidden default silently took live pages
+                # away from students on every push. A page stays hidden with
+                # "publish": false; --hidden holds back the whole push.
+                publish = not args.hidden and page.get("publish", True)
+                if not args.hidden and not publish:
+                    print(f"holding {page['title']} hidden (publish: false)")
+                res = push_document(cfg, token, folder, page["title"],
+                                    rendered[page["title"]], in_folder, publish, pos)
+                if res["status"] not in (200, 201):
+                    sys.exit(f"{page['title']}: HTTP {res['status']} {res.get('err')}")
+                print(f"{res['action']} {page['title']} ({res['sent']} bytes)")
+
+    if args.target in ("link", "all"):
+        res = push_link(cfg, token, existing, len(cfg["pages"]))
+        if res["status"] not in (200, 201):
+            sys.exit(f"{cfg['link_title']}: HTTP {res['status']} {res.get('err')}")
+        print(f"{res['action']} {cfg['link_title']}")
+
+    if args.hidden and args.target in ("pages", "all"):
+        print("\ndocuments are hidden from students; re-run without --hidden "
+              "to make them visible")
+
+
+if __name__ == "__main__":
+    main()
