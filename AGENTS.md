@@ -76,7 +76,7 @@ frontmatter YAML or wikilinks. CI does not run it.
 
 `script/pdf` prints the built `index` page to `content/pdf/syllabus.pdf`, which
 is tracked and linked from the index callout. There is no separate syllabus
-page. CI does not regenerate the PDF, so rerun it and commit the result after
+page. Embedded videos print as links. CI does not regenerate the PDF, so rerun it and commit the result after
 any change to `index.md`. Page 1 is the title, image and course callout; the
 `@media print` block in `custom.scss` breaks before `## Overview`, and its
 selectors are keyed to `body[data-slug="index"]`.
@@ -262,7 +262,10 @@ and `quartz/static/fonts/`.
 
 The Winter 2027 shell is `_112507_1`, an Ultra course (Fall 2026 was Classic).
 Folder ids are in `blackboard.json`: Syllabus, Agendas and Readings. A new
-agenda or assignment page has to be added to the `agendas` list by hand. How the
+agenda or assignment page has to be added to the `agendas` list by hand. With
+`"ultra": true` the script wraps each document in a page and reduces the HTML to
+the few tags Ultra accepts, since Ultra rejects the whole document with
+"Invalid Blackboard Markup" otherwise. Videos become links there. How the
 script works, and its gotchas, are in the "Publishing to Blackboard" section of
 `~/Obsidian/fsu-interactive-media-fa26/AGENTS.md`.
 

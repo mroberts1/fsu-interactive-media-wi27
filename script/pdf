@@ -45,6 +45,17 @@ node ./quartz/bootstrap-cli.mjs build -d ../content -o "$BUILD" >/dev/null
 
 cd "$VAULT"
 mkdir -p "$(dirname "$OUT")"
+# Embedded videos cannot play in a PDF, so print each one as its address.
+python3 - "$BUILD/${PAGE}.html" <<'PY'
+import re, sys
+p = sys.argv[1]
+s = open(p, encoding="utf-8").read()
+def link(m):
+    url = "https://www.youtube.com/watch?v=" + m.group(1)
+    return f'<a href="{url}">{url}</a>'
+s = re.sub(r'<iframe\b[^>]*youtube\.com/embed/([\w-]+)[^>]*>\s*(?:</iframe>)?', link, s)
+open(p, "w", encoding="utf-8").write(s)
+PY
 # --virtual-time-budget waits for fonts and images instead of printing a
 # half-loaded page.
 "$CHROME" --headless --disable-gpu --no-pdf-header-footer \

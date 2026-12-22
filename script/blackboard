@@ -40,6 +40,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -172,6 +173,10 @@ def transform(page_html, cfg, source):
     # text stays Open Sans, its interface font. Overriding that would mean
     # inline styles on every element, which is the span soup FA25 is made of.
     # Set font_family in blackboard.json only if you accept that trade.
+    if cfg.get("ultra"):
+        notes.append("reduced to Ultra markup")
+        return ultra_markup(a), notes
+
     family = cfg.get("font_family", "")
     size = cfg.get("font_size", "14pt")
     if family or size:
@@ -182,6 +187,123 @@ def transform(page_html, cfg, source):
         notes.append(f"wrapped in {size}" + (f" {family.split(',')[0]}" if family else ""))
 
     return a.strip(), notes
+
+
+class UltraMarkup(HTMLParser):
+    """Reduce HTML to what an Ultra course accepts.
+
+    Classic courses store anything. Ultra answers 400 "Invalid Blackboard
+    Markup" for the whole document if it holds h1-h3, iframe, blockquote,
+    thead/th, hr, small, section, a styled div, or any class/id attribute.
+    Found by probing the API. Unlisted tags are unwrapped, keeping their text.
+    """
+
+    KEEP = {"p", "ul", "ol", "li", "strong", "em", "code", "sup", "br", "a", "img",
+            "table", "tbody", "tr", "td", "h4", "h5", "h6"}
+    RENAME = {"h1": "h4", "h2": "h4", "h3": "h5", "h4": "h6", "b": "strong", "i": "em"}
+    DROP = {"style", "script", "svg"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.out, self.skip, self.links = [], 0, []
+        self.divs = []
+
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if tag in self.DROP:
+            self.skip += 1
+        if self.skip:
+            return
+        if tag == "iframe":
+            src = d.get("src", "").replace("youtube.com/embed/", "youtube.com/watch?v=")
+            self.out.append(f'<a href="{html.escape(src)}">Watch the video</a>')
+        elif tag == "th":
+            self.out.append("<td><strong>")
+        elif tag == "div":
+            title = "callout-title-inner" in (d.get("class") or "")
+            self.divs.append(title)
+            if title:
+                self.out.append("<p><strong>")
+        elif tag == "a":
+            # On-page anchors have no target here, since ids are not allowed.
+            ok = (d.get("href") or "").startswith(("http", "mailto:"))
+            self.links.append(ok)
+            if ok:
+                self.out.append(f'<a href="{html.escape(d["href"])}">')
+        elif tag == "img":
+            self.out.append(f'<img src="{html.escape(d.get("src", ""))}" '
+                            f'alt="{html.escape(d.get("alt") or "")}">')
+        else:
+            tag = self.RENAME.get(tag, tag)
+            if tag in self.KEEP:
+                self.out.append(f"<{tag}>")
+
+    def handle_endtag(self, tag):
+        if tag in self.DROP:
+            self.skip -= 1
+        elif self.skip:
+            return
+        elif tag == "th":
+            self.out.append("</strong></td>")
+        elif tag == "div":
+            if self.divs and self.divs.pop():
+                self.out.append("</strong></p>")
+        elif tag == "a":
+            if self.links and self.links.pop():
+                self.out.append("</a>")
+        else:
+            tag = self.RENAME.get(tag, tag)
+            if tag in self.KEEP and tag not in ("br", "img"):
+                self.out.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(data)
+
+    def handle_entityref(self, name):
+        self.handle_data(f"&{name};")
+
+    def handle_charref(self, name):
+        self.handle_data(f"&#{name};")
+
+
+def ultra_markup(a):
+    p = UltraMarkup()
+    p.feed(a)
+    p.close()
+    a = "".join(p.out)
+    # Title bars nest a <p> inside the div that became one.
+    a = a.replace("<p><strong><p>", "<p><strong>").replace("</p></strong></p>", "</strong></p>")
+    return re.sub(r"\n\s*\n+", "\n", a).strip()
+
+
+def ultra_page(cfg, token, folder, title, existing, publish, position):
+    """The page that holds a document in an Ultra course, created if missing.
+
+    Ultra refuses a document placed directly in a folder ("Parent is not a
+    BbPage"). The page carries the title, position and availability.
+    """
+    hit = existing.get(title)
+    js = f"""
+(async () => {{
+  const B = {json.dumps(cfg['base_url'] + API)} + '/courses/{cfg["course_id"]}/contents/';
+  const H = {{'Content-Type':'application/json','Accept':'application/json',
+              'X-Blackboard-XSRF':{json.dumps(token)}}};
+  const hit = {json.dumps(hit)};
+  const p = {{title:{json.dumps(title)}, position:{position},
+    availability:{{available:{json.dumps("Yes" if publish else "No")}}}}};
+  if (!hit) p.contentHandler = {{id:'resource/x-bb-folder', isBbPage:true}};
+  const r = await fetch(B + (hit || '{folder}/children'),
+    {{method: hit ? 'PATCH' : 'POST', credentials:'same-origin', headers:H, body:JSON.stringify(p)}});
+  const t = await r.text();
+  let id = hit; try {{ id = JSON.parse(t).id || hit; }} catch(e) {{}}
+  return JSON.stringify({{ok:r.ok, status:r.status, id:id, err: r.ok ? null : t.slice(0,300)}});
+}})()
+"""
+    res = browser_eval(js)
+    if not res["ok"]:
+        sys.exit(f"{title}: page HTTP {res['status']} {res['err']}")
+    return res["id"]
 
 
 def children(cfg, folder):
@@ -670,8 +792,13 @@ def main():
                 publish = not args.hidden and page.get("publish", True)
                 if not args.hidden and not publish:
                     print(f"holding {page['title']} hidden (publish: false)")
-                res = push_document(cfg, token, folder, page["title"],
-                                    rendered[page["title"]], in_folder, publish, pos)
+                parent, siblings, at = folder, in_folder, pos
+                if cfg.get("ultra"):
+                    parent = ultra_page(cfg, token, folder, page["title"],
+                                        in_folder, publish, pos)
+                    siblings, at = children(cfg, parent), 0
+                res = push_document(cfg, token, parent, page["title"],
+                                    rendered[page["title"]], siblings, publish, at)
                 if res["status"] not in (200, 201):
                     sys.exit(f"{page['title']}: HTTP {res['status']} {res.get('err')}")
                 print(f"{res['action']} {page['title']} ({res['sent']} bytes)")
