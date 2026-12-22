@@ -79,7 +79,7 @@ document.addEventListener("nav", render);
 > Winter 2027, 3 credits, Online Accelerated
 >
 > Tue 22 Dec 2026 -- Tue 12 Jan 2027 (3 weeks). NO CLASS Fri 1 Jan 2027 (New Year's Day)  
-> Office hrs: TBA ([Zoom](https://zoom.us/j/6720382354)) \| [Syllabus (PDF)](pdf/syllabus.pdf)\
+> Office hrs: TBA ([Zoom](https://zoom.us/j/6720382354)) \| [Syllabus (PDF)](pdf/syllabus.pdf) \| [Readings (zip, Blackboard login)](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900391_1)\
 > [<i class="fa-solid fa-envelope" role="img" aria-label="Email"></i>](mailto:mrober40@fitchburgstate.edu) \| [<i class="fa-brands fa-mastodon" role="img" aria-label="Mastodon"></i>](https://merveilles.town/@dokoissho) \| [<i class="fa-brands fa-github" role="img" aria-label="GitHub"></i>](https://github.com/mroberts1/fsu-interactive-media-wi27)
 
 ## Overview
