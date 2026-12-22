@@ -1,5 +1,7 @@
 ## History of Interactive Media & Games
 
+[![Lain at her computer, from Serial Experiments Lain](content/img/serial-experiments-lain-terminal.png)](https://mroberts1.github.io/fsu-interactive-media-wi27/)
+
 Course site for COMM 2003, History of Interactive Media & Games, Fitchburg State
 University, Winter 2027 (22 December 2026 to 12 January 2027). An Obsidian vault
 published as a static site with Quartz 5.
