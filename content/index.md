@@ -126,8 +126,8 @@ A zip file containing readings will be available for download during the first w
 
 ## Assignments & Evaluation
 
-**Response post** (Blackboard or Canvas, weekly, 9 required: 100-250-word response to reading/screening assignments): 30%\
-Weekly assignments consist of a **minimum** of 3 short contributions to the discussion (100-200 words) each week, posted in the relevant forums on the course Discord server, responding to reading (or screening) assignments and/or the instructor's Agenda items. Active participation and responding to other people's posts is encouraged and will gain credit for this assignment.
+**Response post** (Discord, weekly, 9 required: 100-250-word response to reading/screening assignments): 30%\
+Weekly assignments consist of a **minimum** of 3 short contributions to the discussion (100-250 words) each week, posted in the relevant forums on the course Discord server, responding to reading (or screening) assignments and/or the instructor's Agenda items. Active participation and responding to other people's posts is encouraged and will gain credit for this assignment.
 
 **Commentary Paper** (1,000 words / 4 pages double-spaced; due at the end of each week of the course): 45%\
 An academic critical essay analyzing and responding in detail to at least one of the reading assignments for the week in question.
