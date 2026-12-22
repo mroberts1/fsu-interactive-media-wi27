@@ -156,6 +156,8 @@ See [[w1-commentary|W1: Commentary #1]].
 
 **Introduction: Sadly, the Future is No Longer What It Was**
 
+Leyland Kirby, [*Sadly, the future is no longer what it was*](https://leylandkirby.bandcamp.com/album/sadly-the-future-is-no-longer-what-it-was-limited-edition)
+
 Watch:
 
 "Introducing Skydive in ChatGPT: Use your computer at the speed of thought" (OpenAI)
