@@ -3,6 +3,7 @@ title: History of interactive media & games
 instructor: Martin Roberts
 institution: Fitchburg State University
 term: Winter 2027
+socialDescription: "Course syllabus. Martin Roberts, Fitchburg State University, Winter 2027."
 ---
 <style>
 .lain-ascii { container-type: inline-size; background: #000; line-height: 0; aspect-ratio: 630 / 389; overflow: hidden; display: flex; align-items: center; justify-content: flex-start; }

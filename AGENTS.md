@@ -212,6 +212,11 @@ families from Google Fonts to draw social cards and aborts the build with "No
 fonts are loaded" when it cannot find them. Re-enabling it means going back to a
 Google-served family.
 
+Link previews (phones, chat apps) therefore use one static picture for every page,
+`.quartz/quartz/static/og-image.png`: the Lain cover at 1200x675, replacing the
+stock Quartz card. `index.md` sets `socialDescription`, because without it the
+preview text is the CSS from the inline style block.
+
 The Departure Mono `@font-face` and its font files are kept but unreferenced, so
 switching back is a config change alone. Its paths are relative, not
 root-absolute, and must stay that way if it is ever re-enabled.
