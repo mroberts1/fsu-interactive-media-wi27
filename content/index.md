@@ -111,7 +111,7 @@ A zip file containing readings will be available for download during the first w
 - [*The King of Kong: A Fistful of Quarters*](https://letterboxd.com/film/the-king-of-kong-a-fistful-of-quarters/) (Seth Gordon, 2007)
 - [*TETRIS: From Russia With Love*](https://youtu.be/6ohCy4ktA5w) (Magnus Temple, 2004)
 - [*LIFE 2.0*](https://drive.google.com/file/d/1yGMe4qI1jQ4aGn_5epNQsXPUYku-rC7A/view?usp=sharing) (Jason Spingarn-Koff, 2010)
-- [*100 Yen: The Japanese Arcade Experience*](https://letterboxd.com/film/100-yen-the-japanese-arcade-experience/) (Brad Crawford, 2012)
+- [*100 Yen: The Japanese Arcade Experience*](https://youtu.be/7Fmq0B2HhpA) (Brad Crawford, 2012)
 - [*We Met in Virtual Reality*](https://drive.google.com/file/d/1okljLb6ep5rCWqUguvUAebqbYnDefu-S/view?usp=sharing) (Joe Hunting, 2022)
 
 ## Class Format
@@ -230,7 +230,11 @@ NO CLASS (New Year's Day)
 Watch:
 
 - [*The King of Kong: A Fistful of Quarters*](https://letterboxd.com/film/the-king-of-kong-a-fistful-of-quarters/) (Seth Gordon, 2007)
-- [*100 Yen: The Japanese Arcade Experience*](https://letterboxd.com/film/100-yen-the-japanese-arcade-experience/) (Brad Crawford, 2012)
+- [*100 Yen: The Japanese Arcade Experience*](https://youtu.be/7Fmq0B2HhpA) (Brad Crawford, 2012)
+
+![](https://youtu.be/7Fmq0B2HhpA)
+
+"Arcade Ambience 1981 (Arcade sounds)" (Andy Hofle)
 
 ![](https://youtu.be/DXzioeBmPCQ)
 

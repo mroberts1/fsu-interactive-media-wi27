@@ -11,6 +11,10 @@ The YouTube videos from the [[index|syllabus]], in order, grouped by topic.
 
 ![](https://youtu.be/6ohCy4ktA5w)
 
+*100 Yen: The Japanese Arcade Experience* (Brad Crawford, 2012)
+
+![](https://youtu.be/7Fmq0B2HhpA)
+
 ## Introduction: Sadly, the Future is No Longer What It Was
 
 "Introducing Skydive in ChatGPT: Use your computer at the speed of thought" (OpenAI)
@@ -34,6 +38,10 @@ The YouTube videos from the [[index|syllabus]], in order, grouped by topic.
 ![](https://youtu.be/HVjIewh245A)
 
 ## Arcade
+
+*100 Yen: The Japanese Arcade Experience* (Brad Crawford, 2012)
+
+![](https://youtu.be/7Fmq0B2HhpA)
 
 "Arcade Ambience 1981 (Arcade sounds)" (Andy Hofle)
 
