@@ -250,7 +250,21 @@ Watch:
 - Joanne McNeil, - [Chapter 2](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/Lurking_%20Chapter2.pdf), [*Lurking: How A Person Became A User*](https://us.macmillan.com/books/9781250785756/lurking):
 - Watch: [*LIFE 2.0*](https://drive.google.com/file/d/1yGMe4qI1jQ4aGn_5epNQsXPUYku-rC7A/view?usp=sharing) (documentary about *Second Life*)
 
-#### Saturday 9 January: Web
+#### Saturday 9 January: Agents
+
+Read:
+
+- Dwarkesh Patel, "[The Rise and Fall of Agent Civilizations](https://www.dwarkesh.com/p/openai-huggingface)"
+
+Watch:
+
+"The OpenAI/Hugging Face attack, clearly explained" (Dwarkesh Patel)
+
+![](https://youtu.be/u15N3l4RT80)
+
+### Week 4
+
+#### Tuesday 12 January: Back to the Future?
 
 Read:
 
@@ -269,23 +283,6 @@ Watch:
 Check out:
 
 - [neocities](https://neocities.org/)
-
-### Week 4
-
-#### Tuesday 12 January: Virtual Realities
-
-Read:
-
-- [*We Met in Virtual Reality*](https://drive.google.com/file/d/1oI5WljI6qF22xR0YXZxH5Uu_DAmdb4WO/view?usp=sharing) (watch the documentary via Google Drive)
-- [Joe Hunting](https://x.com/Joeahunting)
-- [Hyperallergic article](https://hyperallergic.com/749447/we-met-in-virtual-reality-review/)
-- "[The Backroom of Virtual Bonds with Joe Hunting](https://koozarch.com/interviews/the-backroom-of-virtual-bonds-with-joe-hunting)" (interview, 28 July 2026)
-
-Watch:
-
-*We Met in Virtual Reality*, official trailer (HBO)
-
-![](https://youtu.be/UMBxESl38o0)
 
 ## Policies
 
