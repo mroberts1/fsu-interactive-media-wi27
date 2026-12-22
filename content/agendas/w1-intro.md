@@ -25,7 +25,7 @@ I usually teach this course chronologically, starting with the earliest interact
 
 For this course, I decided to do the opposite: start in the here and now and work backwards to see how we got here.
 
-This is why our stating points for the course are two of the most recent developments in the still-ongoing history of interactive media: OpenAI's new voice-based agent [Skydive](https://openai.com/index/meet-skydive/); and [Nuance Labs](https://www.nuancelabs.ai/)' recent release of its AI-based realtime interactive avatars, which they call *personas*.
+This is why our starting points for the course are two of the most recent developments in the still-ongoing history of interactive media: OpenAI's new voice-based agent [Skydive](https://openai.com/index/meet-skydive/); and [Nuance Labs](https://www.nuancelabs.ai/)' recent release of its AI-based realtime interactive avatars, which they call *personas*.
 
 In keeping with practices involving androids and more recently chatbots over the past century, both personas (personae?) are gendered female (Siri, Alexa, or Samantha in Spike Jonze's dystopian science-fiction film *HER* are only the most recent examples) and one of them is racially black (even though her racial identity has been disavowed).
 
