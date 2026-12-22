@@ -261,11 +261,16 @@ and `quartz/static/fonts/`.
 ## Publishing to Blackboard
 
 The Winter 2027 shell is `_112507_1`, an Ultra course (Fall 2026 was Classic).
-Folder ids are in `blackboard.json`: Syllabus, Agendas and Readings. A new
-agenda or assignment page has to be added to the `agendas` list by hand. With
+Ultra always opens on the Course Content list and has no sidebar menu, so the
+syllabus is a page at the top of that list (`folder_id` is null), followed by the
+"Web syllabus" link. Folder ids for Agendas, Assignments and Readings are in
+`blackboard.json`. A new class page has to be added
+to the `agendas` list by hand, and a new assignment to `assignments`. With
 `"ultra": true` the script wraps each document in a page and reduces the HTML to
 the few tags Ultra accepts, since Ultra rejects the whole document with
-"Invalid Blackboard Markup" otherwise. Videos become links there. How the
+"Invalid Blackboard Markup" otherwise. It also adds the `data-bbid` wrapper that
+Ultra's editor writes. Without it the push succeeds but headings, lists and
+tables show as plain text, so check the rendered page, not just the status. How the
 script works, and its gotchas, are in the "Publishing to Blackboard" section of
 `~/Obsidian/fsu-interactive-media-fa26/AGENTS.md`.
 

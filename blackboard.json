@@ -3,13 +3,13 @@
   "course_id": "_112507_1",
   "ultra": true,
   "site_url": "https://mroberts1.github.io/fsu-interactive-media-wi27",
-  "folder_id": "_3900027_1",
+  "folder_id": null,
   "link_title": "Web syllabus",
   "font_size": "14pt",
   "pages": [
     {
       "source": "index",
-      "title": "COMM 2003 History of Interactive Media and Games"
+      "title": "Syllabus"
     }
   ],
   "files_folder_id": "_3900029_1",
@@ -18,7 +18,10 @@
     {
       "source": "class-pages/w1-turing-test",
       "title": "W1: Turing Test"
-    },
+    }
+  ],
+  "assignments_folder_id": "_3900047_1",
+  "assignments": [
     {
       "source": "assignments/w1-commentary",
       "title": "W1: Commentary #1"

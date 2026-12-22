@@ -40,6 +40,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import uuid
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
@@ -175,7 +176,7 @@ def transform(page_html, cfg, source):
     # Set font_family in blackboard.json only if you accept that trade.
     if cfg.get("ultra"):
         notes.append("reduced to Ultra markup")
-        return ultra_markup(a), notes
+        return ultra_markup(a, source), notes
 
     family = cfg.get("font_family", "")
     size = cfg.get("font_size", "14pt")
@@ -215,8 +216,11 @@ class UltraMarkup(HTMLParser):
         if self.skip:
             return
         if tag == "iframe":
-            src = d.get("src", "").replace("youtube.com/embed/", "youtube.com/watch?v=")
-            self.out.append(f'<a href="{html.escape(src)}">Watch the video</a>')
+            # How Ultra's own editor stores an embedded video.
+            src = d.get("src", "")
+            meta = json.dumps({"src": src, "alt": "Video", "width": 552, "height": 414})
+            self.out.append(f'<a href="{html.escape(src)}" data-bbtype="video" '
+                            f'data-bbfile="{html.escape(meta)}">Video</a>')
         elif tag == "th":
             self.out.append("<td><strong>")
         elif tag == "div":
@@ -267,33 +271,43 @@ class UltraMarkup(HTMLParser):
         self.handle_data(f"&#{name};")
 
 
-def ultra_markup(a):
+def ultra_markup(a, source):
     p = UltraMarkup()
     p.feed(a)
     p.close()
     a = "".join(p.out)
     # Title bars nest a <p> inside the div that became one.
     a = a.replace("<p><strong><p>", "<p><strong>").replace("</p></strong></p>", "</strong></p>")
-    return re.sub(r"\n\s*\n+", "\n", a).strip()
+    a = re.sub(r"\n\s*\n+", "\n", a).strip()
+    # Ultra stores an <img> outside a paragraph but does not display it.
+    a = re.sub(r"(?m)^(<img [^>]*>)$", r"<p>\1</p>", a)
+    # Without this wrapper, which Ultra's own editor writes, the API accepts the
+    # document but the viewer flattens headings, lists and tables to plain text.
+    block = uuid.uuid5(uuid.NAMESPACE_URL, source)
+    return f'<div data-bbid="bbml-editor-id_{block}">{a}</div>'
 
 
 def ultra_page(cfg, token, folder, title, existing, publish, position):
     """The page that holds a document in an Ultra course, created if missing.
 
     Ultra refuses a document placed directly in a folder ("Parent is not a
-    BbPage"). The page carries the title, position and availability.
+    BbPage"). The page carries the title, position and availability. At the top
+    level (folder None) position is sent only on create, so reordering the
+    course home page in Blackboard sticks.
     """
     hit = existing.get(title)
+    path = f"/{folder}/children" if folder else ""
+    pos = "" if hit and not folder else f"position:{position},"
     js = f"""
 (async () => {{
-  const B = {json.dumps(cfg['base_url'] + API)} + '/courses/{cfg["course_id"]}/contents/';
+  const B = {json.dumps(cfg['base_url'] + API)} + '/courses/{cfg["course_id"]}/contents';
   const H = {{'Content-Type':'application/json','Accept':'application/json',
               'X-Blackboard-XSRF':{json.dumps(token)}}};
   const hit = {json.dumps(hit)};
-  const p = {{title:{json.dumps(title)}, position:{position},
+  const p = {{title:{json.dumps(title)}, {pos}
     availability:{{available:{json.dumps("Yes" if publish else "No")}}}}};
   if (!hit) p.contentHandler = {{id:'resource/x-bb-folder', isBbPage:true}};
-  const r = await fetch(B + (hit || '{folder}/children'),
+  const r = await fetch(B + (hit ? '/' + hit : '{path}'),
     {{method: hit ? 'PATCH' : 'POST', credentials:'same-origin', headers:H, body:JSON.stringify(p)}});
   const t = await r.text();
   let id = hit; try {{ id = JSON.parse(t).id || hit; }} catch(e) {{}}
@@ -310,12 +324,14 @@ def children(cfg, folder):
     """Existing items in the target folder, by title.
 
     Matched on title rather than a remembered id so a document edited or moved
-    in the Blackboard UI is still found instead of being duplicated.
+    in the Blackboard UI is still found instead of being duplicated. A folder of
+    None means the top level of the course.
     """
+    path = f"/{folder}/children" if folder else ""
     js = f"""
 (async () => {{
   const r = await fetch({json.dumps(cfg['base_url'] + API)}
-    + '/courses/{cfg["course_id"]}/contents/{folder}/children?limit=200',
+    + '/courses/{cfg["course_id"]}/contents{path}?limit=200',
     {{credentials:'same-origin', headers:{{Accept:'application/json'}}}});
   if (r.status !== 200) return JSON.stringify({{error:r.status}});
   const j = await r.json();
@@ -387,8 +403,12 @@ def push_document(cfg, token, folder, title, html, existing, publish, position):
     return browser_eval(js)
 
 
-def push_link(cfg, token, existing, position):
-    """The external link back to the Pages site, as FA25 had it."""
+def push_link(cfg, token, existing):
+    """The external link back to the Pages site, at the top level of the course.
+
+    Position is sent only on create, just after the instructor toolkit and the
+    Syllabus folder, so reordering in Blackboard sticks.
+    """
     title = cfg["link_title"]
     hit = existing.get(title)
     js = f"""
@@ -397,14 +417,14 @@ def push_link(cfg, token, existing, position):
   const H = {{'Content-Type':'application/json','Accept':'application/json',
               'X-Blackboard-XSRF':{json.dumps(token)}}};
   const payload = JSON.stringify({{title:{json.dumps(title)},
-    position:{position},
+    {'' if hit else 'position:2,'}
     availability:{{available:'Yes'}},
     contentHandler:{{id:'resource/x-bb-externallink', url:{json.dumps(cfg['site_url'])}}}}});
   const hit = {json.dumps(hit)};
   const r = hit
     ? await fetch(B + '/courses/{cfg["course_id"]}/contents/' + hit,
         {{method:'PATCH', credentials:'same-origin', headers:H, body:payload}})
-    : await fetch(B + '/courses/{cfg["course_id"]}/contents/{cfg["folder_id"]}/children',
+    : await fetch(B + '/courses/{cfg["course_id"]}/contents',
         {{method:'POST', credentials:'same-origin', headers:H, body:payload}});
   const t = await r.text();
   return JSON.stringify({{status:r.status, action: hit ? 'updated' : 'created',
@@ -631,10 +651,11 @@ def status(cfg):
   let term = null;
   if (c.termId) term = await g('/terms/' + c.termId);
   const folders = {json.dumps([cfg["folder_id"], cfg.get("files_folder_id") or cfg["folder_id"]]
-                               + ([cfg["agendas_folder_id"]] if cfg.get("agendas_folder_id") else []))};
+                               + ([cfg["agendas_folder_id"]] if cfg.get("agendas_folder_id") else [])
+                               + ([cfg["assignments_folder_id"]] if cfg.get("assignments_folder_id") else []))};
   const out = {{}};
   for (const f of [...new Set(folders)]) {{
-    const j = await g('/courses/{cfg["course_id"]}/contents/' + f + '/children?limit=200');
+    const j = await g('/courses/{cfg["course_id"]}/contents' + (f ? '/' + f + '/children' : '') + '?limit=200');
     out[f] = (j.results||[]).map(i => ({{p:i.position, t:i.title,
       a:i.availability && i.availability.available,
       h:(i.contentHandler && i.contentHandler.id || '').replace('resource/x-bb-','')}}))
@@ -660,9 +681,10 @@ def status(cfg):
             open_now = (t["avail"] == "Yes"
                         and d.get("start", "") <= now <= d.get("end", "z"))
     print(f"students can reach the course: {'yes' if open_now else 'NO'}\n")
-    names = {cfg["folder_id"]: "syllabus folder",
+    names = {cfg["folder_id"] or "null": "syllabus folder" if cfg["folder_id"] else "top level",
              (cfg.get("files_folder_id") or cfg["folder_id"]): "files folder",
-             cfg.get("agendas_folder_id"): "agendas folder"}
+             cfg.get("agendas_folder_id"): "agendas folder",
+             cfg.get("assignments_folder_id"): "assignments folder"}
     for fid, items in r["folders"].items():
         print(f"{names.get(fid, fid)} ({fid})")
         for i in items:
@@ -753,6 +775,8 @@ def main():
     groups = [(cfg["folder_id"], cfg["pages"])]
     if cfg.get("agendas"):
         groups.append((cfg["agendas_folder_id"], cfg["agendas"]))
+    if cfg.get("assignments"):
+        groups.append((cfg["assignments_folder_id"], cfg["assignments"]))
     if cfg.get("sigs"):
         groups.append((cfg["sigs_folder_id"], cfg["sigs"]))
 
@@ -804,7 +828,7 @@ def main():
                 print(f"{res['action']} {page['title']} ({res['sent']} bytes)")
 
     if args.target in ("link", "all"):
-        res = push_link(cfg, token, existing, len(cfg["pages"]))
+        res = push_link(cfg, token, children(cfg, None))
         if res["status"] not in (200, 201):
             sys.exit(f"{cfg['link_title']}: HTTP {res['status']} {res.get('err')}")
         print(f"{res['action']} {cfg['link_title']}")

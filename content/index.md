@@ -74,15 +74,11 @@ document.addEventListener("nav", render);
 
 > [!custom] COMM 2003  
 > History of Interactive Media and Games  
-> Dr. Martin Roberts  
-> [Communications Media Department](https://www.fitchburgstate.edu/academics/academic-schools/school-arts-and-sciences/communications-media-department)  
-> [Fitchburg State University](https://fitchburgstate.edu)  
+> Dr. Martin Roberts, [Communications Media Department](https://www.fitchburgstate.edu/academics/academic-schools/school-arts-and-sciences/communications-media-department), [Fitchburg State University](https://fitchburgstate.edu)  
 > Winter 2027, 3 credits, Online Accelerated
 >
-> Tue 22 Dec 2026 -- Tue 12 Jan 2027 (3 weeks)  
-> NO CLASS Fri 1 Jan 2027 (New Year's Day)  
-> Office hrs: TBA ([Zoom](https://zoom.us/j/6720382354))  
-> [Syllabus (PDF)](pdf/syllabus.pdf)\
+> Tue 22 Dec 2026 -- Tue 12 Jan 2027 (3 weeks). NO CLASS Fri 1 Jan 2027 (New Year's Day)  
+> Office hrs: TBA ([Zoom](https://zoom.us/j/6720382354)) \| [Syllabus (PDF)](pdf/syllabus.pdf)\
 > [<i class="fa-solid fa-envelope" role="img" aria-label="Email"></i>](mailto:mrober40@fitchburgstate.edu) \| [<i class="fa-brands fa-mastodon" role="img" aria-label="Mastodon"></i>](https://merveilles.town/@dokoissho) \| [<i class="fa-brands fa-github" role="img" aria-label="GitHub"></i>](https://github.com/mroberts1/fsu-interactive-media-wi27)
 
 ## Overview
@@ -162,25 +158,25 @@ See [[w1-commentary|W1: Commentary #1]].
 
 Watch:
 
+"Introducing Skydive in ChatGPT: Use your computer at the speed of thought" (OpenAI)
+
 ![](https://youtu.be/suIHOhNhgao)
+
+"Introducing Nora, from Nuance Labs" (Nuance Labs)
 
 ![](https://youtu.be/x_U7etyRWhM)
 
 - [Nuance Labs](https://www.nuancelabs.ai/)
 - [John Robinson](https://x.com/johnrobinsn), "[Realtime Talking Avatar on an M5 Macbook](https://www.storminthecastle.com/posts/avatar-voice-mac/)"
 
-#### Thursday 24 December
-
-#### Turing Test
+#### Thursday 24 December: Turing Test
 
 - Sarah Ciston et al., "[Please Go On: An Introduction](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900032_1)", in [*Inventing ELIZA: How The First Chatbot Shaped the Future of AI*](https://direct.mit.edu/books/oa-monograph/6171/Inventing-ELIZAHow-the-First-Chatbot-Shaped-the)
 - "[About the Project](https://findingeliza.org/about.html)" (*Finding ELIZA* website)
 - "[How it Works](https://findingeliza.org/how.html)"(*Finding ELIZA* website)
 - Talk to [ELIZA](https://findingeliza.org/index.html)
 
-#### Saturday 26 December
-
-#### Desktop
+#### Saturday 26 December: Desktop
 
 Read:
 
@@ -189,7 +185,9 @@ Read:
 
 Watch:
 
- ![](https://youtu.be/B6rKUf9DWRI)
+"1968 'Mother of All Demos' by SRI's Doug Engelbart and Team" (SRI)
+
+![](https://youtu.be/B6rKUf9DWRI)
 
  [Full version](https://youtu.be/UhpTiWyVa6k) (1 hr 40 mins, remastered)
 
@@ -197,17 +195,13 @@ Watch:
 
 ### Week 2
 
-#### Tuesday 29 December
-
-#### Dynabook
+#### Tuesday 29 December: Dynabook
 
 - Brian Merchant, [Strong-ARMed](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900035_1) (*The One Device: The Secret History of the iPhone*, ch. 8)
 - Alan Kay, [A Personal Computer for Children of All Ages](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900031_1) (1972)
 - Alan Kay, [Afterword: What is a Dynabook?](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900030_1)
 
-#### Thursday 31 December
-
-#### Adventure
+#### Thursday 31 December: Adventure
 
 Nick Montfort, excerpts from *Twisty Little Passages*:
 
@@ -221,9 +215,7 @@ Nick Montfort, excerpts from *Twisty Little Passages*:
 
 NO CLASS (New Year's Day)
 
-#### Saturday 2 January
-
-#### Arcade
+#### Saturday 2 January: Arcade
 
 Read:
 
@@ -231,28 +223,26 @@ Read:
 
 Watch:
 
+"Arcade Ambience 1981 (Arcade sounds)" (Andy Hofle)
+
 ![](https://youtu.be/DXzioeBmPCQ)
 
 ---
 
 ### Week 3
 
-#### Tuesday 5 January
-
-#### Hypercard
+#### Tuesday 5 January: Hypercard
 
 - [Myst](https://cyan.com/games/myst/)
 
-![](https://www.youtube.com/watch?v=EWX5B6cD4_4)
-
 "How Myst Almost Couldn't Run on CD-ROM," *War Stories* (Ars Technica)
+
+![](https://www.youtube.com/watch?v=EWX5B6cD4_4)
 
 **Activity**  
 - [Play online](https://mystonline.com/en/)
 
-#### Thursday 7 January
-
-#### Virtual Communities
+#### Thursday 7 January: Virtual Communities
 
 - Dibbell, Julian. "[A Rape in Cyberspace.](https://www.juliandibbell.com/texts/a-rape-in-cyberspace)" *The Village Voice*, December 21, 1993
 - Chip Morningstar and F. Randall Farmer, "[The Lessons of Lucasfilm's Habitat](https://web.stanford.edu/class/history34q/readings/Virtual_Worlds/LucasfilmHabitat.html)" (in *Cyberspace: First Steps*, edited by Michael Benedikt, MIT Press, 1991, pp. 273-300)
@@ -260,9 +250,7 @@ Watch:
 - Joanne McNeil, - [Chapter 2](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/Lurking_%20Chapter2.pdf), [*Lurking: How A Person Became A User*](https://us.macmillan.com/books/9781250785756/lurking):
 - Watch: [*LIFE 2.0*](https://drive.google.com/file/d/1yGMe4qI1jQ4aGn_5epNQsXPUYku-rC7A/view?usp=sharing) (documentary about *Second Life*)
 
-#### Saturday 9 January
-
-#### Web
+#### Saturday 9 January: Web
 
 Read:
 
@@ -270,7 +258,11 @@ Read:
 
 Watch:
 
+"The early internet is breaking - here's how the World Wide Web from the 90s on will be saved" (Quartz)
+
 ![Saving the early web](https://youtu.be/2LzyRcLJdlg)
+
+"You Should Check Out the Indie Web" (You've Got Kat)
 
 ![The Indie Web is Awesome](https://youtu.be/rTSEr0cRJY8)
 
@@ -280,9 +272,7 @@ Check out:
 
 ### Week 4
 
-#### Tuesday 12 January
-
-#### Virtual Realities
+#### Tuesday 12 January: Virtual Realities
 
 Read:
 
@@ -293,23 +283,25 @@ Read:
 
 Watch:
 
+*We Met in Virtual Reality*, official trailer (HBO)
+
 ![](https://youtu.be/UMBxESl38o0)
 
 ## Policies
 
-*Late Policy*
+### Late Policy
 
 Late assignments will lose 1/2 of a grade per day, beginning at the end of class and including weekends and holidays. This means that a paper, which would have received an A if it was on time, will receive a B+ the next day, B- for two days late, and so on. Time management, preparation for our meetings, and timely submission of your work comprise a significant dimension of your professionalism. As such, your work must be completed by the beginning of class on the day it is due. If you have a serious problem that makes punctual submission impossible, you must discuss this matter with me before the due date so that we can make alternative arrangements. Because you are given plenty of time to complete your work, and major due dates are given to you well in advance, last minute problems should not preclude handing in assignments on time.
 
 ---
 
-**Mandatory Reporter**
+### Mandatory Reporter
 
 Fitchburg State University is committed to providing a safe learning environment for all students that is free of all forms of discrimination and harassment. Please be aware all FSU faculty members are "mandatory reporters," which means that if you tell me about a situation involving sexual harassment, sexual assault, dating violence, domestic violence, or stalking, I am legally required to share that information with the Title IX Coordinator. If you or someone you know has been impacted by sexual harassment, sexual assault, dating or domestic violence, or stalking, FSU has staff members trained to support you. If you or someone you know has been impacted by sexual harassment, sexual assault, dating or domestic violence, or stalking, please visit <http://fitchburgstate.edu/titleix> to access information about university support and resources.
 
 ---
 
-**Health**
+### Health
 
 [Health Services](http://www.google.com/url?q=http%3A%2F%2Fwww.fitchburgstate.edu%2Foffices-services-directory%2Fhealth-services%2F&sa=D&sntz=1&usg=AFQjCNEw5V0i0hL5DVO5b43gejNNaAt4ig)
 
@@ -323,13 +315,15 @@ The Counseling Services Office offers a range of services including individual, 
 
 FAVE collaborates with a number of community partners (e.g., YWCA Domestic Violence Services, Pathways for Change) to meet our training needs and to link survivors with community based resources. This site also features [resources](http://www.google.com/url?q=http%3A%2F%2Fwww.fitchburgstate.edu%2Foffices-services-directory%2Ffitchburg-anti-violence-education%2Ffitchburg-anti-violence-education-resources%2F&sa=D&sntz=1&usg=AFQjCNF9KZ2O1AvPMLJTHdNg1DfmYYtgog) for help or information about dating violence, domestic violence, sexual assault and stalking. If you or someone you know is in an abusive relationship or has been a victim of sexual assault, there are many places to go for help. Many can be accessed 24 hours a day, seven days a week, 365 days a year. On campus, free and confidential support is provided at both Counseling Services and Health Services.
 
-**Community Food Pantry**  Food insecurity is a growing issue and it certainly can affect student learning. The ability to have access to nutritious food is incredibly vital. The Falcon Bazaar, located in Hammond G 15, is stocked with food, basic necessities, and can provide meal swipes to support all Fitchburg State students experiencing food insecurity for a day or a semester.
+### Community Food Pantry
+
+Food insecurity is a growing issue and it certainly can affect student learning. The ability to have access to nutritious food is incredibly vital. The Falcon Bazaar, located in Hammond G 15, is stocked with food, basic necessities, and can provide meal swipes to support all Fitchburg State students experiencing food insecurity for a day or a semester.
 
 The university continues to partner with Our Father's House to support student needs and access to food and services. All Fitchburg State University students are welcome at the Our Father's House Community Food Pantry. This Pantry is located at the Faith Christian Church at 40 Boutelle St., Fitchburg, MA and is open from 5-7pm. Each "household" may shop for nutritious food once per month by presenting a valid FSU ID.
 
 ---
 
-**Academic Integrity**
+### Academic Integrity
 
 The University "Academic Integrity" policy can be found online at [http:// www.fitchburgstate.edu/offices-services-directory/office-of-student-conductmediation-education/academic-integrity/.](http://www.fitchburgstate.edu/offices-services-directory/office-of-student-conduct-mediation-education/academic-integrity/) Students are expected to do their own work. Plagiarism and cheating are inexcusable. Any instance of plagiarism or cheating will automatically result in a zero on the assignment and may be reported the Office of Student and Academic Life at the discretion of the instructor.
 
@@ -337,7 +331,7 @@ Plagiarism includes, but is not limited to: - Using papers or work from another 
 
 *If you're not clear on what is or is not plagiarism, ASK. The BEST case scenario if caught is a zero on that assignment, and ignorance of what does or does not count is not an excuse. That being said, I'm a strong supporter of* [*Fair Use*](https://en.wikipedia.org/wiki/Fair_Use) *doctrine. Just attribute what you use--and, again, ASK if there's any doubt.*
 
-**Americans With Disabilities Act (ADA)**
+### Americans With Disabilities Act (ADA)
 
 ---
 
@@ -345,7 +339,7 @@ If you need course adaptations or accommodations because of a disability, if you
 
 ---
 
-**Technology**
+### Technology
 
 At some point during the semester you will likely have a problem with technology. Your laptop will crash; your iPad battery will die; a recording you make will disappear; you will accidentally delete a file; the wireless will go down at a crucial time. These, however, are inevitabilities of life, not emergences. Technology problems are not excuses for unfinished or late work. Bad things may happen, but you can protect yourself by doing the following:
 
@@ -361,24 +355,26 @@ At some point during the semester you will likely have a problem with technology
 
 ---
 
-**Grading**
+### Grading
 
 Grading for the course will follow the FSU grading policy below:
 
-4.0: 95-100\
-3.7: 92-94\
-3.5: 89-91\
-3.3: 86-88\
-3.0: 83-85\
-2.7: 80-82\
-2.5: 77-79\
-2.3: 74-76\
-2.0: 71-73\
-0.0: \< 70
+| Grade | Percent |
+| ----- | ------- |
+| 4.0   | 95-100  |
+| 3.7   | 92-94   |
+| 3.5   | 89-91   |
+| 3.3   | 86-88   |
+| 3.0   | 83-85   |
+| 2.7   | 80-82   |
+| 2.5   | 77-79   |
+| 2.3   | 74-76   |
+| 2.0   | 71-73   |
+| 0.0   | \< 70   |
 
 ---
 
-**Academic Resources**
+### Academic Resources
 
 [Writing Center](http://www.fitchburgstate.edu/offices-services-directory/tutor-center/writing-help/)
 
