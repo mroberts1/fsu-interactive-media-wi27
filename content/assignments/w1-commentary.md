@@ -19,4 +19,4 @@ Some possible starting points:
 
 -   Which of these readings, or sections of them, did you find most intriguing, and why?
 -   What do you make of the Turing Test as a model for artificial intelligence, as well as the critique of it?
--   Did you try the web port of [ELIZA](https://findingeliza.org/index.html), the therapist chatbot described by Sherry Turkle?
+-   Did you try the web port of [ELIZA](https://findingeliza.org/index.html), the therapist chatbot discussed in *Inventing ELIZA*?
