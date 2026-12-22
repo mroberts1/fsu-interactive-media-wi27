@@ -104,7 +104,7 @@ After taking the course, students will have acquired a comprehensive understandi
 
 PDF copies of all course reading assignments will be available on Blackboard (not on the web syllabus, for copyright reasons). Please download these from Blackboard and keep easily available in a folder on your desktop.
 
-A zip file containing readings will be available for download during the first week of the course.
+A [zip file containing the PDF readings](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900391_1) is available for download on Blackboard (login required).
 
 ## Recommended Films
 
@@ -267,7 +267,7 @@ Read:
 - Dibbell, Julian. "[A Rape in Cyberspace.](https://www.juliandibbell.com/texts/a-rape-in-cyberspace)" *The Village Voice*, December 21, 1993
 - Chip Morningstar and F. Randall Farmer, "[The Lessons of Lucasfilm's Habitat](https://web.stanford.edu/class/history34q/readings/Virtual_Worlds/LucasfilmHabitat.html)" (in *Cyberspace: First Steps*, edited by Michael Benedikt, MIT Press, 1991, pp. 273-300)
 - Try LambdaMOO [How to connect](https://faculty.cc.gatech.edu/~asb/teaching/oc/19/lambda.html)
-- Joanne McNeil, - [Chapter 2](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/Lurking_%20Chapter2.pdf), [*Lurking: How A Person Became A User*](https://us.macmillan.com/books/9781250785756/lurking):
+- Joanne McNeil, - [Chapter 2](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900396_1), [*Lurking: How A Person Became A User*](https://us.macmillan.com/books/9781250785756/lurking):
 - Watch: [*LIFE 2.0*](https://drive.google.com/file/d/1yGMe4qI1jQ4aGn_5epNQsXPUYku-rC7A/view?usp=sharing) (documentary about *Second Life*)
 
 #### Saturday 9 January: Web

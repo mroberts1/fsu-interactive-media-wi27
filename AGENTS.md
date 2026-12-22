@@ -56,9 +56,12 @@ Third-party PDFs are gitignored, and Quartz skips gitignored files, so a
 relative link to one 404s even on the dev server. Put the file in
 `content/pdf/`, link it as `pdf/<file>.pdf`, then run `script/blackboard files`,
 which uploads it to the Readings folder and rewrites the link to the
-login-gated Blackboard URL. The one exception left is *Lurking* chapter 2, which
-still points at last year's Pages site,
-`https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/`.
+login-gated Blackboard URL.
+
+`comm2003-wi27-readings.zip` in the Readings folder (`_3900391_1`) holds the PDFs
+linked from `index.md`, linked from the callout and Reading Assignments. It was
+built and uploaded by hand, so it does not follow changes to the readings. Never
+put the zip in the repo: `*.zip` is not gitignored.
 
 ## Running it
 
