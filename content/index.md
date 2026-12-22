@@ -171,6 +171,7 @@ Watch:
 
 ![](https://youtu.be/x_U7etyRWhM)
 
+- [Skydive](https://openai.com/index/meet-skydive/)
 - [Nuance Labs](https://www.nuancelabs.ai/)
 - [John Robinson](https://x.com/johnrobinsn), "[Realtime Talking Avatar on an M5 Macbook](https://www.storminthecastle.com/posts/avatar-voice-mac/)"
 

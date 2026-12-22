@@ -16,7 +16,11 @@
   "agendas_folder_id": "_3900028_1",
   "agendas": [
     {
-      "source": "class-pages/w1-turing-test",
+      "source": "agendas/w1-intro",
+      "title": "W1: Introduction"
+    },
+    {
+      "source": "agendas/w1-turing-test",
       "title": "W1: Turing Test"
     }
   ],

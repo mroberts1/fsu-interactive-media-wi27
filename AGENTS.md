@@ -20,7 +20,7 @@ below that describe the template carry over from fa26 and were not all re-tested
 | Page               | What it is                                       |
 | ------------------ | ------------------------------------------------ |
 | `index.md`         | the whole syllabus                               |
-| `class-pages/*.md` | agenda pages, one per topic, added as they go up |
+| `agendas/*.md`     | agenda pages, one per topic, added as they go up |
 | `assignments/*.md` | assignment pages                                 |
 | `video-library.md` | the YouTube videos from `index.md`, by topic     |
 
