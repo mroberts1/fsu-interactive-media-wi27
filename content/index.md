@@ -130,7 +130,7 @@ A zip file containing readings will be available for download during the first w
 Weekly assignments consist of a **minimum** of 3 short contributions to the discussion (100-250 words) each week, posted in the relevant forums on the course Discord server, responding to reading (or screening) assignments and/or the instructor's Agenda items. Active participation and responding to other people's posts is encouraged and will gain credit for this assignment.
 
 **Commentary Paper** (1,000 words / 4 pages double-spaced; due at the end of each week of the course): 45%\
-An academic critical essay analyzing and responding in detail to at least one of the reading assignments for the week in question.
+A response paper, not a formal critical analysis, responding in detail to at least one of the reading assignments for the week in question.
 
 **Special Topic Paper** (1,000 words / 4 pages double-spaced; due Friday 15 January): 25%\
 A short-format research paper analyzing any of the topics covered in the course in greater depth, with bibliography.
