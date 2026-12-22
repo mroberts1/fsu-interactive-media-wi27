@@ -185,6 +185,7 @@ Read:
 
 - Vannevar Bush, "[As We May Think](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900037_1)"
 - Jeremy Reimer, "[A History of the GUI](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900033_1)"
+- [Project Xanadu](https://xanadu.com/)
 
 Watch:
 
@@ -193,6 +194,10 @@ Watch:
 ![](https://youtu.be/B6rKUf9DWRI)
 
  [Full version](https://youtu.be/UhpTiWyVa6k) (1 hr 40 mins, remastered)
+
+"What Happened to Project Xanadu? Why Ted Nelson's Hypertext Disappeared" (Gill Pratt)
+
+![](https://youtu.be/HVjIewh245A)
 
 ---
 
