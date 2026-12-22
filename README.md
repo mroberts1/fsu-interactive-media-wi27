@@ -6,7 +6,7 @@ published as a static site with Quartz 5.
 
 Live at https://mroberts1.github.io/fsu-interactive-media-wi27/
 
-```
+```text
 ./           Obsidian vault root, which is what Obsidian opens
   content/   what the site is built from. Notes and their assets go here
   .quartz/   the Quartz 5 install, hidden from Obsidian
@@ -17,7 +17,7 @@ Notes at the vault root are drafts. Only what is under `content/` is published.
 
 ## Working on it
 
-```
+```sh
 ./dev.sh
 ```
 
@@ -26,6 +26,8 @@ Then open http://localhost:8080. If the port is taken:
 
 After changing `content/index.md`, run `script/pdf` to regenerate the printable
 syllabus. Pushing to `main` deploys the site.
+
+Run `script/lint` before committing. `script/lint --fix` fixes what it can.
 
 The content comes from the Winter 2026 Quarto site and the design from
 `fsu-interactive-media-fa26`. Technical notes are in [AGENTS.md](AGENTS.md).

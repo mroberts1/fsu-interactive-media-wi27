@@ -4,7 +4,7 @@ description: "The garden of forking paths"
 toc: false
 ---
 
-[![](img/garden-forking-paths.jpg)](https://annesbirdpoems.blogspot.com/2016/02/the-garden-of-forking-paths.html)
+[![](old-class-pages/img/garden-forking-paths.jpg)](https://annesbirdpoems.blogspot.com/2016/02/the-garden-of-forking-paths.html)
 
 I assume everyone reading this is familiar with those "Choose your own adventure" books that are still popular with kids today? The ones where as you read you reach a choice point where the narrative forks and gives you two possible pathways to continue. Depending on what you choose, you may have to jump ahead to the corresponding section later in the book, because books are laid out in linear fashion. Many of you will probably be familiar with the Black Mirror episode [**Bandersnatch**](https://en.wikipedia.org/wiki/Black_Mirror:_Bandersnatch) on Netflix (now sadly deleted), which uses a similar principle in audiovisual media, or even Bear Grylls's Netflix show [**You vs. Wild**](https://www.netflix.com/title/81977118), which does the same.
 

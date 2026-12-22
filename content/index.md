@@ -4,10 +4,73 @@ instructor: Martin Roberts
 institution: Fitchburg State University
 term: Winter 2027
 ---
+<style>
+.lain-ascii { container-type: inline-size; background: #000; line-height: 0; aspect-ratio: 630 / 389; overflow: hidden; display: flex; align-items: center; justify-content: flex-start; }
+.lain-ascii img { width: 100%; height: auto; }
+.lain-ascii pre span { display: inline-block; width: 1ch; }
+.lain-ascii pre { flex: none; margin: 0 0 0 -14ch; padding: 0; background: none; border: 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: calc(100cqw / 72 * 1.15); line-height: 1.2; }
+</style>
+<div id="lain-ascii" class="lain-ascii"><img src="img/serial-experiments-lain-terminal.png" alt="Serial Experiments Lain"></div>
+<script type="module">
+const COLS = 120, ROWS = 34;
+// Same styles as chafa-demo.sh. colors: 0 truecolor, 1 256, 3 16, 6 8, 4 black and white, 5 none.
+// dither: 1 ordered, 2 diffusion, 3 noise. colorSpace: 1 din99d.
+const STYLES = [
+  ["block+border+space", { symbols: "block+border+space" }],
+  ["ascii", { symbols: "ascii" }],
+  ["ascii, no color", { symbols: "ascii", colors: 5 }],
+  ["braille", { symbols: "braille" }],
+  ["braille, no color", { symbols: "braille", colors: 5 }],
+  ["sextant", { symbols: "sextant" }],
+  ["half", { symbols: "half" }],
+  ["solid", { symbols: "solid" }],
+  ["stipple", { symbols: "stipple" }],
+  ["hhalf+vhalf", { symbols: "hhalf+vhalf" }],
+  ["2 colors", { colors: 4 }],
+  ["8 colors", { colors: 6 }],
+  ["16 colors", { colors: 3 }],
+  ["256 colors", { colors: 1 }],
+  ["full color", { colors: 0 }],
+  ["block, 16 colors, ordered dither", { symbols: "block", colors: 3, dither: 1 }],
+  ["block, 16 colors, diffusion dither", { symbols: "block", colors: 3, dither: 2 }],
+  ["block, 16 colors, noise dither", { symbols: "block", colors: 3, dither: 3 }],
+  ["ascii, no color, ordered dither", { symbols: "ascii", colors: 5, dither: 1 }],
+  ["fg-only ascii", { symbols: "ascii", fgOnly: true }],
+  ["din99d color space", { colorSpace: 1 }],
+  ["preprocess off", { preprocess: false }],
+];
+const render = async () => {
+  const el = document.getElementById("lain-ascii");
+  const img = el && el.querySelector("img");
+  if (!img || el.dataset.ascii) return;
+  el.dataset.ascii = "pending";
+  try {
+    const { default: Chafa } = await import(new URL("lib/chafa-wasm/chafa.js", document.baseURI).href);
+    const chafa = await Chafa();
+    const buf = await (await fetch(img.src)).arrayBuffer();
+    const asked = new URLSearchParams(location.search).get("style");
+    // First load of a browser session shows fg-only ascii; later loads are random.
+    let first = true;
+    try { first = !sessionStorage.getItem("lain-seen"); sessionStorage.setItem("lain-seen", "1"); } catch { first = false; }
+    const pick = STYLES[asked] ? Number(asked)
+      : first ? STYLES.findIndex(([n]) => n === "fg-only ascii")
+      : Math.floor(Math.random() * STYLES.length);
+    const [name, options] = STYLES[pick];
+    const { html } = await new Promise((ok, fail) =>
+      chafa.imageToHtml(buf, { width: COLS, height: ROWS, ...options }, (e, d) => (e ? fail(e) : ok(d))));
+    el.innerHTML = `<pre role="img" aria-label="Serial Experiments Lain, rendered as ASCII">${html}</pre>`;
+    el.dataset.style = `${pick}: ${name}`;
+    el.dataset.ascii = "done";
+  } catch (err) {
+    delete el.dataset.ascii;
+    console.warn("chafa-wasm render failed, keeping the original image", err);
+  }
+};
+render();
+document.addEventListener("nav", render);
+</script>
 
-[![Shibuya Crossing Walkabout, by UK digital artist Ben Jones, aka Polyducks](img/polyducks.gif)](https://polyducks.co.uk/archive/)
-
-<small>"Shibuya Crossing Walkabout," Ben Jones ([Polyducks](https://polyducks.co.uk/))</small>
+<small>Image: [*Serial Experiments Lain*](https://en.wikipedia.org/wiki/Serial_Experiments_Lain) (1998) </small>
 
 > [!custom] COMM 2003  
 > History of Interactive Media and Games  
@@ -40,36 +103,30 @@ After taking the course, students will have acquired a comprehensive understandi
 - avatars as a representation of the online self
 - contemporary nostalgia for the early internet and web
 
-## Sources
+## Reading Assignments
 
-- Thomas M. Malaby. *Making Virtual Worlds: Linden Lab and Second Life*. Cornell University Press, 2009.
-- [Joanne McNeil](https://joannemcneil.com/). [*Lurking: How A Person Became A User*](https://us.macmillan.com/books/9781250785756/lurking) (New York: Farrar, Strauss, and Giroux, 2020).
-- Nick Montfort. *Twisty Little Passages: An Approach to Interactive Fiction.* MIT Press, 2005.
-- Sherry Turkle. *Life on the Screen: Identity in the Age of the Internet*. Simon & Schuster, 1995.
+PDF copies of all course reading assignments will be available on Blackboard (not on the web syllabus, for copyright reasons). Please download these from Blackboard and keep easily available in a folder on your desktop.
 
-## Films
+A zip file containing readings will be available for download during the first week of the course.
 
+## Recommended Films
+
+- [*TETRIS: From Russia With Love*](https://youtu.be/6ohCy4ktA5w) (Magnus Temple, 2004)
 - [*LIFE 2.0*](https://drive.google.com/file/d/1yGMe4qI1jQ4aGn_5epNQsXPUYku-rC7A/view?usp=sharing) (Jason Spingarn-Koff, 2010)
 - [*We Met in Virtual Reality*](https://drive.google.com/file/d/1okljLb6ep5rCWqUguvUAebqbYnDefu-S/view?usp=sharing) (Joe Hunting, 2022)
-
-## People
-
-- [Stacey Horn](https://stacyhorn.com/)
 
 ## Class Format
 
 > [!custom] How the course works
 > 1. The course lasts three weeks.
 > 2. Each week begins on a **Tuesday** (12/22/26, 12/29/26, 01/05/27) and runs until the following **Monday**. The last day of class is Tuesday 01/12/27.
-> 3. Each week has three sections, which start on Tuesday, Thursday, and Monday.
+> 3. Each week has three sections, which start on Tuesday, Thursday, and Saturday.
 > 4. Each of these sections has its own reading assignments (or sometimes screening).
-> 5. Every Tuesday, Thursday, and Monday, I will post a short Agenda item on Blackboard and the web syllabus. This is meant to provide a starting point for discussion of the reading assignments for the section in question.
-> 6. The reading schedule is intensive. Be sure to complete the readings for any section *before* the section that follows it:
->     - Readings listed under Tuesday need to be completed by the following Thursday
->     - Readings listed under Thursday need to be completed by the following Monday
->     - Readings listed under Monday need to be completed by the following Tuesday
->
-> It's important to keep up, otherwise you will quickly fall behind.
+> 5. Every Tuesday, Thursday, and Saturday, I will post a short Agenda item on Blackboard and the web syllabus. This is meant to provide a starting point for discussion of the reading assignments for the section in question.
+> 6. The reading schedule is intensive. It's important to keep up, otherwise you will quickly fall behind.
+>     - Readings/screenings listed under Tuesday need to be completed by that day
+>     - Readings/screenings listed under Thursday need to be completed by that day
+>     - Readings/screenings listed under Saturday need to be completed by that day
 
 ## Assignments & Evaluation
 
@@ -84,133 +141,159 @@ A short-format research paper analyzing any of the topics covered in the course 
 
 ## Deadlines
 
-| Date               | Due                                                                          |
-| ------------------ | ---------------------------------------------------------------------------- |
-| Tue 22 December    | Class begins                                                                 |
-| Tue 29 December    | Week 1: 3 Response Posts (Discord), Commentary Paper #1 (Blackboard)         |
-| Fri 1 January 2027 | NO CLASS (New Year's Day)                                                    |
-| Tue 5 January      | Week 2: 3 Response Posts (Discord), Commentary Paper #2 (Blackboard)         |
+| Date               | Due                                                                              |
+| ------------------ | -------------------------------------------------------------------------------- |
+| Tue 22 December    | Class begins                                                                     |
+| Tue 29 December    | Week 1: 3 Response Posts (Discord), Commentary Paper #1 (Blackboard)             |
+| Fri 1 January 2027 | NO CLASS (New Year's Day)                                                        |
+| Tue 5 January      | Week 2: 3 Response Posts (Discord), Commentary Paper #2 (Blackboard)             |
 | Tue 12 January     | Week 3: 3 Response Posts (Discord), Commentary Paper #3 (Blackboard). Class ends |
-| Fri 15 January     | Special Topic Paper (Blackboard)                                             |
+| Fri 15 January     | Special Topic Paper (Blackboard)                                                 |
 
 See [[w1-commentary|W1: Commentary #1]].
 
 ## Schedule
 
-### Week 1: Interactive Fictions
+### Week 1
 
 #### Tuesday 22 December
 
-**Introduction: Graceful Degradation**
+**Introduction: Sadly, the Future is No Longer What It Was**
 
-- Sandy Stone, "Sex, Death, and Machinery" (in *The War of Desire and Technology at the Close of the Mechanical Age*) (will be included in first Agenda post)
+Watch:
 
-See [[w1-interactive-fictions|W1: Interactive Fictions]].
+![](https://youtu.be/suIHOhNhgao)
+
+![](https://youtu.be/x_U7etyRWhM)
+
+- [Nuance Labs](https://www.nuancelabs.ai/)
+- [John Robinson](https://x.com/johnrobinsn), "[Realtime Talking Avatar on an M5 Macbook](https://www.storminthecastle.com/posts/avatar-voice-mac/)"
 
 #### Thursday 24 December
+
+#### Turing Test
+
+- Sarah Ciston et al., "[Please Go On: An Introduction](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900032_1)", in [*Inventing ELIZA: How The First Chatbot Shaped the Future of AI*](https://direct.mit.edu/books/oa-monograph/6171/Inventing-ELIZAHow-the-First-Chatbot-Shaped-the)
+- "[About the Project](https://findingeliza.org/about.html)" (*Finding ELIZA* website)
+- "[How it Works](https://findingeliza.org/how.html)"(*Finding ELIZA* website)
+- Talk to [ELIZA](https://findingeliza.org/index.html)
+
+#### Saturday 26 December
+
+#### Desktop
+
+Read:
+
+- Vannevar Bush, "[As We May Think](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900037_1)"
+- Jeremy Reimer, "[A History of the GUI](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900033_1)"
+
+Watch:
+
+ ![](https://youtu.be/B6rKUf9DWRI)
+
+ [Full version](https://youtu.be/UhpTiWyVa6k) (1 hr 40 mins, remastered)
+
+---
+
+### Week 2
+
+#### Tuesday 29 December
+
+#### Dynabook
+
+- Brian Merchant, [Strong-ARMed](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900035_1) (*The One Device: The Secret History of the iPhone*, ch. 8)
+- Alan Kay, [A Personal Computer for Children of All Ages](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900031_1) (1972)
+- Alan Kay, [Afterword: What is a Dynabook?](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900030_1)
+
+#### Thursday 31 December
+
+#### Adventure
 
 Nick Montfort, excerpts from *Twisty Little Passages*:
 
 - "[Adventure and Its Ancestors](pdf/nick-montfort-adventure.pdf)" (ch. 3)
-
 - "[Zork and other Mainframe Works](pdf/nick-montfort-zork.pdf)" (ch. 4)
-
 - Lebling, P. David, Marc S. Blank, and Timothy A. Anderson, “[Zork: A Computerized Fantasy Simulation Game](https://mud.co.uk/richard/zork.htm)” (*IEEE Computer*, April 1979, pp. 51–59)
-
 - Watch: [*Black Mirror: Bandersnatch*](https://myflixerz.to/watch-movie/black-mirror-bandersnatch-19381.5349295) (Netflix, 2018)
-
 - [Play Zork](https://iplayif.com/?story=http%3A%2F%2Fwww.ifarchive.org%2Fif-archive%2Fgames%2Fzcode%2Fzdungeon.z5)
-
-#### Monday 28 December
-
-**Chatbots**
-
-- Sherry Turkle, excerpts from chs. 3-4 of [*Life on the Screen*](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/sherry-turkle-life-screen.pdf):
-    - "The Turing Test"
-    - "Julia"
-    - "The Loebner Contest and Believable AI"
-    - "The New Pygmalions"
-    - "The Late 1970s-Mid 1980s: From Resistance to a Lessening of Anxiety"
-
----
-
-### Week 2: Virtual Communities
-
-#### Tuesday 29 December
-
-**Lurking**
-
-Joanne McNeil, [*Lurking: How A Person Became A User*](https://us.macmillan.com/books/9781250785756/lurking):
-
-- [Introduction](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/Lurking_%20Intro.pdf)
-- [Chapter 2](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/Lurking_%20Chapter2.pdf)
-
-See [[w2-virtual-communities|W2: Virtual Communities]].
-
-#### Thursday 31 December
-
-**Habitat**
-
-- Chip Morningstar and F. Randall Farmer, “[The Lessons of Lucasfilm’s Habitat](https://web.stanford.edu/class/history34q/readings/Virtual_Worlds/LucasfilmHabitat.html)” (in *Cyberspace: First Steps*, edited by Michael Benedikt, MIT Press, 1991, pp. 273–300)
-
-[Video: Lucasfilm's *Habitat* promo](yt-library#week-2-habitat)
-
-See [[w2-habitats|W2: Habitats]].
 
 #### Friday 1 January 2027
 
 NO CLASS (New Year's Day)
 
-#### Monday 4 January
+#### Saturday 2 January
 
-**MYST**
+#### Arcade
 
-- [Myst](https://cyan.com/games/myst/)
-- [Play online](https://mystonline.com/en/)
+Read:
 
-[Videos: *Myst* (2)](yt-library#week-2-myst)
+- Andy Hofle, [Arcade Ambience](https://arcade.hofle.com/)
+
+Watch:
+
+![](https://youtu.be/DXzioeBmPCQ)
 
 ---
 
-### Week 3: Avatars
+### Week 3
 
 #### Tuesday 5 January
 
-**Second Life**
+#### Hypercard
 
-- "[Double Agents](https://www.nytimes.com/slideshow/2007/06/15/magazine/20070617_AVATAR_SLIDESHOW_index.html)" (*New York Times*, 15 June 2007)
-- Thomas Malaby, *Making Virtual Worlds: Linden Labs and Second Life*:
-    - "[The Product: Second Life, Capital, and the Possibility of Failure in a Virtual World](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/malaby-second-life-ch1.pdf)" (ch. 1)
-    - "[Knowing the Gamer from the Game](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/malaby-second-life-ch3.pdf)" (ch. 3)
-    - "[References](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/malaby-second-life-references.pdf)"
-- [Second Life](https://www.secondlife.com/) (try setting up an account!)
-- Watch: [*LIFE 2.0*](https://drive.google.com/file/d/1yGMe4qI1jQ4aGn_5epNQsXPUYku-rC7A/view?usp=sharing) (documentary about *Second Life*)
+- [Myst](https://cyan.com/games/myst/)
 
-See [[w3-avatars|W3: Avatars]].
+![](https://www.youtube.com/watch?v=EWX5B6cD4_4)
+
+"How Myst Almost Couldn't Run on CD-ROM," *War Stories* (Ars Technica)
+
+**Activity**  
+- [Play online](https://mystonline.com/en/)
 
 #### Thursday 7 January
 
-**VR Chat**
+#### Virtual Communities
 
-- Watch: [*We Met in Virtual Reality*](https://drive.google.com/file/d/1okljLb6ep5rCWqUguvUAebqbYnDefu-S/view?usp=sharing) (documentary, Joe Hunting, 2022)
-- [Hyperallergic article](https://hyperallergic.com/749447/we-met-in-virtual-reality-review/)
-- [Hunting Interview](https://immerse.news/as-organic-as-a-real-camera-an-interview-with-joe-hunting-4fd4ea28845b)
+- Dibbell, Julian. "[A Rape in Cyberspace.](https://www.juliandibbell.com/texts/a-rape-in-cyberspace)" *The Village Voice*, December 21, 1993
+- Chip Morningstar and F. Randall Farmer, "[The Lessons of Lucasfilm's Habitat](https://web.stanford.edu/class/history34q/readings/Virtual_Worlds/LucasfilmHabitat.html)" (in *Cyberspace: First Steps*, edited by Michael Benedikt, MIT Press, 1991, pp. 273-300)
+- Try LambdaMOO [How to connect](https://faculty.cc.gatech.edu/~asb/teaching/oc/19/lambda.html)
+- Joanne McNeil, - [Chapter 2](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/Lurking_%20Chapter2.pdf), [*Lurking: How A Person Became A User*](https://us.macmillan.com/books/9781250785756/lurking):
+- Watch: [*LIFE 2.0*](https://drive.google.com/file/d/1yGMe4qI1jQ4aGn_5epNQsXPUYku-rC7A/view?usp=sharing) (documentary about *Second Life*)
 
-#### Monday 11 January
+#### Saturday 9 January
 
-**Stranger Things**
+#### Web
 
-- Maggie Appleton, "[The Dark Forest & The Cozy Web](https://maggieappleton.com/cozy-web)"
-- Yancey Strickler, "[The Dark Forest Theory of the Internet](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/yancey-strickler-dark-forest-pt1.pdf)", "[Beyond The Dark Forest Theory of the Internet](https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/yancey-strickler-medium-pt2.pdf)" (2019)
+Read:
+
+- Chris Kelty, selected chs. from *The Internet We Could Have Had*
+
+Watch:
+
+![Saving the early web](https://youtu.be/2LzyRcLJdlg)
+
+![The Indie Web is Awesome](https://youtu.be/rTSEr0cRJY8)
+
+Check out:
+
 - [neocities](https://neocities.org/)
 
-[Video: saving the early web](yt-library#week-3-stranger-things)
-
-See [[w3-dark-forest|W3: The Last of Us?]].
+### Week 4
 
 #### Tuesday 12 January
 
-Class ends
+#### Virtual Realities
+
+Read:
+
+- [*We Met in Virtual Reality*](https://drive.google.com/file/d/1oI5WljI6qF22xR0YXZxH5Uu_DAmdb4WO/view?usp=sharing) (watch the documentary via Google Drive)
+- [Joe Hunting](https://x.com/Joeahunting)
+- [Hyperallergic article](https://hyperallergic.com/749447/we-met-in-virtual-reality-review/)
+- "[The Backroom of Virtual Bonds with Joe Hunting](https://koozarch.com/interviews/the-backroom-of-virtual-bonds-with-joe-hunting)" (interview, 28 July 2026)
+
+Watch:
+
+![](https://youtu.be/UMBxESl38o0)
 
 ## Policies
 

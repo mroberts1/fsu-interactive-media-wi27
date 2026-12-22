@@ -10,46 +10,51 @@ below that describe the template carry over from fa26 and were not all re-tested
 
 ## Layout
 
-```
+```text
 ./              Obsidian vault root (this is what Obsidian actually opens)
   content/      what Quartz builds from. Notes and their assets go here
   .quartz/      the Quartz 5 install, hidden from Obsidian
   public/       build output, gitignored, safe to delete
 ```
 
-| Quartz page          | Quarto source                                     |
-| -------------------- | ------------------------------------------------- |
-| `index.md`           | `index.qmd`                                       |
-| `class-pages/*.md`   | the six `w*.qmd` pages, via fa26's `agendas-wi26/` |
-| `yt-library.md`      | the margin-column videos in `index.qmd`           |
+| Page               | What it is                                       |
+| ------------------ | ------------------------------------------------ |
+| `index.md`         | the whole syllabus                               |
+| `class-pages/*.md` | agenda pages, one per topic, added as they go up |
+| `assignments/*.md` | assignment pages                                 |
 
 `index.md` is the whole syllabus on one page. Weeks are `###` headings under
-`## Schedule`, section dates are `####`. The schedule links to `yt-library.md`
-by heading anchor (`yt-library#week-2-habitat`), so renaming a heading there
-breaks the link.
+`## Schedule`, section dates and topics are `####`. The pages converted from
+Winter 2026 are in `old-class-pages/` and `yt-library.md` at the vault root, not
+published.
 
 Quarto margin columns became inline images, `[!note] Aside` callouts or
 footnotes. The Discord widget and invite from Winter 2026 were left out on
 purpose: the instructor will supply a new server. Response posts are still
 described as due on Discord.
 
+The index cover is an inline script copied from fa26. It redraws
+`img/serial-experiments-lain-terminal.png` as text with
+`content/lib/chafa-wasm/`, in a random style per load (`?style=<n>` forces one).
+If the render fails the plain PNG stays, which is what `script/pdf` prints,
+because it loads the page over `file://`.
+
 ## Session dates
 
 Tue 22 Dec 2026 to Tue 12 Jan 2027, online accelerated, three weeks. Each week
-starts on a Tuesday, with sections on Tuesday, Thursday and Monday. This avoids
-Fri 25 Dec and Fri 1 Jan (no class). Winter 2026 ran Fri/Mon/Wed, so the grid
-was remapped section by section, not shifted. Dates appear in `index.md`
-(callout, Class Format, Assignments, Deadlines, Schedule),
-`class-pages/w1-commentary.md` and `class-pages/w3-avatars.md`.
+starts on a Tuesday, with sections on Tuesday, Thursday and Saturday. This
+avoids Fri 25 Dec and Fri 1 Jan (no class). Dates appear in `index.md` (callout,
+Class Format, Deadlines, Schedule) and `assignments/w1-commentary.md`.
 
 ## Reading links
 
-Third-party PDFs are gitignored. Until the Winter 2027 Blackboard shell is
-wired up, their links point at the copies on last year's Pages site,
-`https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/`. Taking that site
-down breaks them. Local copies are in `content/pdf/`. To move them to
-Blackboard, change the links back to relative `pdf/<file>.pdf` first, because
-`script/blackboard files` only uploads and rewrites relative links.
+Third-party PDFs are gitignored, and Quartz skips gitignored files, so a
+relative link to one 404s even on the dev server. Put the file in
+`content/pdf/`, link it as `pdf/<file>.pdf`, then run `script/blackboard files`,
+which uploads it to the Readings folder and rewrites the link to the
+login-gated Blackboard URL. The one exception left is *Lurking* chapter 2, which
+still points at last year's Pages site,
+`https://mroberts1.github.io/fsu-interactive-media-wi26/pdf/`.
 
 ## Running it
 
@@ -64,6 +69,10 @@ the registry (v0.0.1, a transmission-daemon client).
 | Override ports  | `PORT=8081 WS_PORT=3004 ./dev.sh` |
 
 Both scripts work from any directory.
+
+`script/lint` runs markdownlint-cli2 (pinned, via npx) on `content/`, `README.md`
+and `AGENTS.md`. Rules are in `.markdownlint-cli2.jsonc`. It does not check
+frontmatter YAML or wikilinks. CI does not run it.
 
 `script/pdf` prints the built `index` page to `content/pdf/syllabus.pdf`, which
 is tracked and linked from the index callout. There is no separate syllabus
@@ -251,11 +260,10 @@ and `quartz/static/fonts/`.
 
 ## Publishing to Blackboard
 
-Not wired up yet. `course_id`, `folder_id`, `files_folder_id` and
-`agendas_folder_id` in `blackboard.json` are blank on purpose, so nothing can be
-pushed to the Fall 2026 shell. Fill them in from the Winter 2027 shell before
-running `script/blackboard`. How the script works, and its gotchas, are in the
-"Publishing to Blackboard" section of
+The Winter 2027 shell is `_112507_1`, an Ultra course (Fall 2026 was Classic).
+Folder ids are in `blackboard.json`: Syllabus, Agendas and Readings. A new
+agenda or assignment page has to be added to the `agendas` list by hand. How the
+script works, and its gotchas, are in the "Publishing to Blackboard" section of
 `~/Obsidian/fsu-interactive-media-fa26/AGENTS.md`.
 
 ## Plugins installed from git

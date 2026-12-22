@@ -1,0 +1,17 @@
+{
+  "globs": ["content/**/*.md", "README.md", "AGENTS.md"],
+  // Rules are off where they conflict with how this vault is written.
+  "config": {
+    "MD001": false, // section pages start at h3
+    "MD007": false, // Obsidian indents nested lists by 4
+    "MD013": false, // prose is not hard-wrapped
+    "MD028": false, // a blank line separates adjacent callouts
+    "MD030": false, // list marker spacing carried over from Quarto
+    "MD032": false, // a list may follow a callout title directly
+    "MD033": false, // inline HTML is used for sizing, icons and the cover
+    "MD034": false, // bare URLs autolink
+    "MD036": false, // bold lines label readings in the schedule
+    "MD041": false, // the page title comes from frontmatter
+    "MD045": false // YouTube embeds are written as ![](url)
+  }
+}

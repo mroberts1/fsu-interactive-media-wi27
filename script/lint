@@ -1,0 +1,9 @@
+#!/bin/bash
+# Lint the vault's markdown. Rules and globs live in .markdownlint-cli2.jsonc.
+#
+#   ./script/lint          report problems
+#   ./script/lint --fix    also fix what can be fixed automatically
+set -e
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+npx --yes markdownlint-cli2@0.25.0 "$@"

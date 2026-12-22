@@ -4,7 +4,7 @@ description: "Six Propositions"
 toc: false
 ---
 
-[![](img/image14.jpg)](https://www.nytimes.com/slideshow/2007/06/15/magazine/20070617_AVATAR_SLIDESHOW_index.html)
+[![](old-class-pages/img/image14.jpg)](https://www.nytimes.com/slideshow/2007/06/15/magazine/20070617_AVATAR_SLIDESHOW_index.html)
 
 <div class="thumb-gallery">
 <img src="img/image7.jpg" alt="" width="50" />
@@ -61,6 +61,7 @@ VI\
 Avatars and animated characters are becoming increasingly hybridized, to the point of becoming almost indistinguishable: it is increasingly common for animated characters to exist autonomously, that is, in "real-world" contexts independently of any fictional narrative or digital world. Examples: digital pop stars, "synthespians", [newsreaders](https://youtu.be/ek-g5A0YTkw).
 
 ## Note
+
 I wrote these six propositions in a digital media course about seven years ago. They are a pretty accurate representation of my thinking about avatars at that time. I'm reproducing them here exactly as they were originally written.
 
 Start by reading them through and thinking about them. Then answer this simple question:

@@ -395,17 +395,6 @@ article > .markdown-preview-view > p {
   text-wrap: pretty;
 }
 
-// The index cover is a 320x250 animated pixel-art GIF, shown whole across the
-// column with hard pixel edges. Print has its own sizing below.
-@media screen {
-  body[data-slug="index"] article p:first-of-type img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 320 / 250;
-    image-rendering: pixelated;
-  }
-}
-
 // Images and embeds use the full column; only running text is capped.
 article > .markdown-preview-view > p:has(img, iframe, video) {
   max-width: none;

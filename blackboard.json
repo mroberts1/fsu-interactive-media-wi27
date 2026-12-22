@@ -1,46 +1,26 @@
 {
   "base_url": "https://blackboard.fitchburgstate.edu",
-  "course_id": "",
+  "course_id": "_112507_1",
   "site_url": "https://mroberts1.github.io/fsu-interactive-media-wi27",
-  "folder_id": "",
+  "folder_id": "_3900027_1",
   "link_title": "Web syllabus",
   "font_size": "14pt",
   "pages": [
     {
       "source": "index",
       "title": "COMM 2003 History of Interactive Media and Games"
-    },
-    {
-      "source": "yt-library",
-      "title": "Video Library"
     }
   ],
-  "files_folder_id": "",
-  "agendas_folder_id": "",
+  "files_folder_id": "_3900029_1",
+  "agendas_folder_id": "_3900028_1",
   "agendas": [
     {
-      "source": "class-pages/w1-interactive-fictions",
-      "title": "W1: Interactive Fictions"
+      "source": "class-pages/w1-turing-test",
+      "title": "W1: Turing Test"
     },
     {
-      "source": "class-pages/w1-commentary",
+      "source": "assignments/w1-commentary",
       "title": "W1: Commentary #1"
-    },
-    {
-      "source": "class-pages/w2-virtual-communities",
-      "title": "W2: Virtual Communities"
-    },
-    {
-      "source": "class-pages/w2-habitats",
-      "title": "W2: Habitats"
-    },
-    {
-      "source": "class-pages/w3-avatars",
-      "title": "W3: Avatars"
-    },
-    {
-      "source": "class-pages/w3-dark-forest",
-      "title": "W3: The Last of Us?"
     }
   ]
 }
