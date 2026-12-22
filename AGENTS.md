@@ -22,11 +22,15 @@ below that describe the template carry over from fa26 and were not all re-tested
 | `index.md`         | the whole syllabus                               |
 | `class-pages/*.md` | agenda pages, one per topic, added as they go up |
 | `assignments/*.md` | assignment pages                                 |
+| `video-library.md` | the YouTube videos from `index.md`, by topic     |
 
 `index.md` is the whole syllabus on one page. Weeks are `###` headings under
 `## Schedule`, section dates and topics are `####`. The pages converted from
 Winter 2026 are in `old-class-pages/` and `yt-library.md` at the vault root, not
 published.
+
+`video-library.md` is a hand-kept copy: when a video on `index.md` is added,
+removed or moved, change it there too. It is on the site only, not on Blackboard.
 
 Quarto margin columns became inline images, `[!note] Aside` callouts or
 footnotes. The Discord widget and invite from Winter 2026 were left out on
