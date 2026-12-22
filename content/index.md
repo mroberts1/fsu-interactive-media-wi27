@@ -232,11 +232,11 @@ Watch:
 - [*The King of Kong: A Fistful of Quarters*](https://letterboxd.com/film/the-king-of-kong-a-fistful-of-quarters/) (Seth Gordon, 2007)
 - [*100 Yen: The Japanese Arcade Experience*](https://letterboxd.com/film/100-yen-the-japanese-arcade-experience/) (Brad Crawford, 2012)
 
+![](https://youtu.be/DXzioeBmPCQ)
+
 Read:
 
 - Andy Hofle, [Arcade Ambience](https://arcade.hofle.com/)
-
-![](https://youtu.be/DXzioeBmPCQ)
 
 ---
 
