@@ -46,14 +46,20 @@ node ./quartz/bootstrap-cli.mjs build -d ../content -o "$BUILD" >/dev/null
 cd "$VAULT"
 mkdir -p "$(dirname "$OUT")"
 # Embedded videos cannot play in a PDF, so print each one as its address.
-python3 - "$BUILD/${PAGE}.html" <<'PY'
-import re, sys
+# Links to other pages are relative, which Chrome would save as file:// paths
+# into the temp build, so point them at the published site.
+python3 - "$BUILD/${PAGE}.html" "$PAGE" <<'PY'
+import json, re, sys
+from urllib.parse import urljoin
 p = sys.argv[1]
+page_url = json.load(open("blackboard.json"))["site_url"].rstrip("/") + "/" + sys.argv[2]
 s = open(p, encoding="utf-8").read()
 def link(m):
     url = "https://www.youtube.com/watch?v=" + m.group(1)
     return f'<a href="{url}">{url}</a>'
 s = re.sub(r'<iframe\b[^>]*youtube\.com/embed/([\w-]+)[^>]*>\s*(?:</iframe>)?', link, s)
+s = re.sub(r'(<a\b[^>]*?\shref=")(?![a-z][a-z0-9+.-]*:|#|/)([^"]+)"',
+           lambda m: f'{m.group(1)}{urljoin(page_url, m.group(2))}"', s)
 open(p, "w", encoding="utf-8").write(s)
 PY
 # --virtual-time-budget waits for fonts and images instead of printing a

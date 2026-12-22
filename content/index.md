@@ -159,6 +159,8 @@ See [[w1-commentary|W1: Commentary #1]].
 
 **Introduction: Sadly, the Future is No Longer What It Was**
 
+Agenda: [[w1-intro|W1: Introduction]]
+
 Leyland Kirby, [*Sadly, the future is no longer what it was*](https://leylandkirby.bandcamp.com/album/sadly-the-future-is-no-longer-what-it-was-limited-edition)
 
 Watch:
@@ -176,6 +178,8 @@ Watch:
 - [John Robinson](https://x.com/johnrobinsn), "[Realtime Talking Avatar on an M5 Macbook](https://www.storminthecastle.com/posts/avatar-voice-mac/)"
 
 #### Thursday 24 December: Turing Test
+
+Agenda: [[w1-turing-test|W1: Turing Test]]
 
 - Sarah Ciston et al., "[Please Go On: An Introduction](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900032_1)", in [*Inventing ELIZA: How The First Chatbot Shaped the Future of AI*](https://direct.mit.edu/books/oa-monograph/6171/Inventing-ELIZAHow-the-First-Chatbot-Shaped-the)
 - "[About the Project](https://findingeliza.org/about.html)" (*Finding ELIZA* website)
