@@ -29,6 +29,12 @@ below that describe the template carry over from fa26 and were not all re-tested
 Winter 2026 are in `old-class-pages/` and `yt-library.md` at the vault root, not
 published.
 
+Agendas are named by week and unit, three units a week: `w1a-intro.md`, titled
+"W1a Introduction", then `w1b-`, `w1c-`, `w2a-` and so on. When renaming a
+published one, add its old path to `aliases` so the old address redirects, and
+retitle both the page and the document inside it on Blackboard before pushing.
+`script/blackboard` matches by title, so otherwise it creates a duplicate.
+
 `video-library.md` is a hand-kept copy: when a video on `index.md` is added,
 removed or moved, change it there too. It is on the site only, not on Blackboard.
 

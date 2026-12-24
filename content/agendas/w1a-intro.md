@@ -1,5 +1,7 @@
 ---
-title: W1 Introduction
+title: W1a Introduction
+aliases:
+  - agendas/w1-intro
 ---
 
 #### Sadly, the future is no longer what it was

@@ -16,12 +16,12 @@
   "agendas_folder_id": "_3900028_1",
   "agendas": [
     {
-      "source": "agendas/w1-intro",
-      "title": "W1: Introduction"
+      "source": "agendas/w1a-intro",
+      "title": "W1a Introduction"
     },
     {
-      "source": "agendas/w1-turing-test",
-      "title": "W1: Turing Test"
+      "source": "agendas/w1b-turing-test",
+      "title": "W1b Turing Test"
     }
   ],
   "assignments_folder_id": "_3900047_1",

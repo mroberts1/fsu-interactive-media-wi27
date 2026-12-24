@@ -1,5 +1,7 @@
 ---
-title: "W1: Turing Test"
+title: W1b Turing Test
+aliases:
+  - agendas/w1-turing-test
 ---
 
 > [!custom] Turing Test
