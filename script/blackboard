@@ -218,6 +218,11 @@ class UltraMarkup(HTMLParser):
         if tag == "iframe":
             # How Ultra's own editor stores an embedded video.
             src = d.get("src", "")
+            if "youtube" not in src:
+                # Any other iframe is a web page, which Ultra cannot play.
+                name = html.escape(d.get("title") or src)
+                self.out.append(f'<p><a href="{html.escape(src)}">{name}</a></p>')
+                return
             meta = json.dumps({"src": src, "alt": "Video", "width": 552, "height": 414})
             self.out.append(f'<a href="{html.escape(src)}" data-bbtype="video" '
                             f'data-bbfile="{html.escape(meta)}">Video</a>')
