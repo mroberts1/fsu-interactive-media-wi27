@@ -184,7 +184,7 @@ Agenda: [[w1b-turing-test|W1b Turing Test]]
 - Sarah Ciston et al., "[Please Go On: An Introduction](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900032_1)", in [*Inventing ELIZA: How The First Chatbot Shaped the Future of AI*](https://direct.mit.edu/books/oa-monograph/6171/Inventing-ELIZAHow-the-First-Chatbot-Shaped-the)
 - [*Finding ELIZA*](https://findingeliza.org/)
 - [*ELIZAGEN: The Genealogy of ELIZA*](https://elizagen.org/index.html)
-- Talk to [ELIZA](https://findingeliza.org/index.html)
+- Talk to [ELIZA](https://eliza.187-127-250-32.sslip.io/)
 
 #### Saturday 26 December: Desktop
 
