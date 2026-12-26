@@ -188,6 +188,8 @@ Agenda: [[w1b-turing-test|W1b Turing Test]]
 
 #### Saturday 26 December: Desktop
 
+Agenda: [[w1c-desktop|W1c Desktop]]
+
 Read:
 
 - Vannevar Bush, "[As We May Think](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900037_1)"

@@ -631,6 +631,21 @@ pre {
   --fa: "\f09b";
 }
 
+// The image-zoom plugin opens its lightbox on every image, linked or not. Letting
+// clicks pass through a linked image to its <a> makes it behave as a link. The
+// <a> has to be a box, since an inline one does not cover the image's area.
+a:has(> img.lightbox-image) {
+  display: inline-block;
+  background-image: none !important;
+
+  .external-icon {
+    display: none;
+  }
+}
+a > img.lightbox-image {
+  pointer-events: none;
+}
+
 // Print. Syllabi get handed out as PDFs, printed from the built page so they
 // keep the site's fonts, callouts and colours. Generate with ./script/pdf.
 @media print {

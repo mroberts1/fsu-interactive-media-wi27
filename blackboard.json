@@ -22,6 +22,10 @@
     {
       "source": "agendas/w1b-turing-test",
       "title": "W1b Turing Test"
+    },
+    {
+      "source": "agendas/w1c-desktop",
+      "title": "W1c Desktop"
     }
   ],
   "assignments_folder_id": "_3900047_1",
