@@ -200,7 +200,7 @@ Watch:
 
 "1968 'Mother of All Demos' by SRI's Doug Engelbart and Team" (SRI)
 
-![](https://youtu.be/B6rKUf9DWRI)
+![](https://youtu.be/UhpTiWyVa6k)
 
  [Full version](https://youtu.be/UhpTiWyVa6k) (1 hr 40 mins, remastered)
 
