@@ -2,7 +2,7 @@
 title: W1c Desktop
 ---
 
-#### Remembering the Memex
+## Remembering the Memex
 
 Vannevar Bush attended the first explosion of an atomic  bomb at the New Mexico testing site on 16 July 1945, the same month that his article "As We May Think" was published in *The Atlantic*. Less than a month later, on 6 August 1945, the US dropped the first bomb on Hiroshima. Bush was a close friend of Robert J. Oppenheimer, but the essay doesn't mention the test and it wasn't written in response to it - it was in fact an expanded version of an essay first written in 1939 called "Mechanization and the Record".
 
@@ -38,7 +38,7 @@ And perhaps most interestingly:
 
 Which brings us to [Neuralink](https://neuralink.com/technology/), the research company founded by Elon Musk a decade ago to explore direct brain-computer interfaces (BCI), a term coined by Jacques Vidal in 1973. We hear a lot today about using AI as an external or "[Second Brain](https://www.buildingasecondbrain.com/)", but the idea has been gestating for at least the past half century. Still it's only within the past decade or so that we have begun to approach the cyberpunk fantasy of direct blain implants, a technology in active development by Neuralink (they are looking for volunteers if anyone's interested ;) and a common theme of contemporary sci-fi media, from the  *Ghost in the Shell* anime franchise to the more recent Apple TV series *Severance*. While I don't like to engage in futurist speculation, it seems likely that we may be able to control computers just by thinking by the century midpoint, if not sooner.
 
-#### From Mechanized Recording to the Computer Desktop
+## From Mechanized Recording to the Computer Desktop
 
 For all its prescience, Bush's world remains solidly anchored in the industrial world of mechanization rather than computation: the memex that he imagines seems almost Victorian to us: the analog prototype of a computer desktop, a Rube Goldberg-like desk operated by levers that still uses photographic media like microfilm and punch cards for storage, indexing, and retrieval of information.
 
