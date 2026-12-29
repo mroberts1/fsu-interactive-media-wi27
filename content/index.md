@@ -192,9 +192,9 @@ Agenda: [[w1c-desktop|W1c Desktop]]
 
 Read:
 
-- Vannevar Bush, "[As We May Think](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900037_1)"
+- Vannevar Bush, "[As We May Think](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900037_1)" ([web version](https://blackboard.fitchburgstate.edu/ultra/courses/_112507_1/document/_3912733_1))
 - Jeremy Reimer, "[A History of the GUI](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900033_1)"
-- Gary Wolf, "[The Curse of Xanadu](https://www.wired.com/1995/06/xanadu/)" (*WIRED*, June 1995)
+- Gary Wolf, "[The Curse of Xanadu](https://www.wired.com/1995/06/xanadu/)" (*WIRED*, June 1995) ([web version](https://blackboard.fitchburgstate.edu/ultra/courses/_112507_1/document/_3912735_1))
 - [Project Xanadu](https://xanadu.com/)
 
 Watch:
