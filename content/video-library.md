@@ -37,6 +37,12 @@ The YouTube videos from the [[index|syllabus]], in order, grouped by topic.
 
 ![](https://youtu.be/HVjIewh245A)
 
+## Dynabook
+
+Apple's Knowledge Navigator prototype, 1987
+
+![](https://youtu.be/welKoeoK6zI)
+
 ## Arcade
 
 *100 Yen: The Japanese Arcade Experience* (Brad Crawford, 2012)
