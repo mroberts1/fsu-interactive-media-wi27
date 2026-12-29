@@ -215,6 +215,8 @@ Watch:
 
 #### Tuesday 29 December: Dynabook
 
+Agenda: [[w2a-dynabook|W2a Dynabook]]
+
 - Brian Merchant, [Strong-ARMed](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900035_1) (*The One Device: The Secret History of the iPhone*, ch. 8)
 - Alan Kay, [A Personal Computer for Children of All Ages](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900031_1) (1972)
 - Alan Kay, [Afterword: What is a Dynabook?](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900030_1)
