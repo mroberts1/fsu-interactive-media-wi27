@@ -284,6 +284,8 @@ def ultra_markup(a, source):
     # Title bars nest a <p> inside the div that became one.
     a = a.replace("<p><strong><p>", "<p><strong>").replace("</p></strong></p>", "</strong></p>")
     a = re.sub(r"\n\s*\n+", "\n", a).strip()
+    # Ultra stores an <img> inside a link but does not display it, so drop the link.
+    a = re.sub(r"<a [^>]*>\s*(<img [^>]*>)\s*</a>", r"\1", a)
     # Ultra stores an <img> outside a paragraph but does not display it.
     a = re.sub(r"(?m)^(<img [^>]*>)$", r"<p>\1</p>", a)
     # Without this wrapper, which Ultra's own editor writes, the API accepts the
