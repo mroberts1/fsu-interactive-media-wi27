@@ -194,6 +194,7 @@ Read:
 
 - Vannevar Bush, "[As We May Think](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900037_1)"
 - Jeremy Reimer, "[A History of the GUI](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900033_1)"
+- Gary Wolf, "[The Curse of Xanadu](https://www.wired.com/1995/06/xanadu/)" (*WIRED*, June 1995)
 - [Project Xanadu](https://xanadu.com/)
 
 Watch:
