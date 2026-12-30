@@ -386,18 +386,22 @@ At some point during the semester you will likely have a problem with technology
 
 Grading for the course will follow the FSU grading policy below:
 
-| Grade | Percent |
-| ----- | ------- |
-| 4.0   | 95-100  |
-| 3.7   | 92-94   |
-| 3.5   | 89-91   |
-| 3.3   | 86-88   |
-| 3.0   | 83-85   |
-| 2.7   | 80-82   |
-| 2.5   | 77-79   |
-| 2.3   | 74-76   |
-| 2.0   | 71-73   |
-| 0.0   | \< 70   |
+| Grade | Letter  | Percent |
+| ----- | ------- | ------- |
+| 4.0   | A       | 95-100  |
+| 3.7   | A-      | 92-94   |
+| 3.5   | A- / B+ | 89-91   |
+| 3.3   | B+      | 86-88   |
+| 3.0   | B       | 83-85   |
+| 2.7   | B-      | 80-82   |
+| 2.5   | B- / C+ | 77-79   |
+| 2.3   | C+      | 74-76   |
+| 2.0   | C       | 71-73   |
+| 1.7   | C-      | 69-70   |
+| 1.5   | C- / D+ | 67-68   |
+| 1.3   | D+      | 64-66   |
+| 1.0   | D       | 60-63   |
+| 0.0   | F       | 0-59    |
 
 ---
 
