@@ -8,7 +8,7 @@ title: W2a Dynabook
 
 >Suppose the display panel covers the full extent of the notebook surface. Any keyboard arrangement one might wish can then be displayed anywhere on the surface.
 >
->- Alan Kay, [A Personal Computer for Children of All Ages](https://blackboard.fitchburgstate.edu/webapps/blackboard/execute/displayIndividualContent?course_id=_112507_1&content_id=_3900031_1) (1972)
+>- Alan Kay, [A Personal Computer for Children of All Ages](https://mprove.de/visionreality/media/Kay72a.pdf) (1972)
 
 This week, among other topics, we're looking at the history of portable interactive devices, from the charming educational toy known as the [Speak & Spell](https://www.thoughtco.com/what-is-a-speak-and-spell-1992413) to the iPhone.
 
