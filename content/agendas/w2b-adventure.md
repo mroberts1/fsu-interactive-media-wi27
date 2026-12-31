@@ -2,7 +2,7 @@
 title: W2b Adventure
 ---
 
-![[img/garden-forking-paths.jpg]]
+![[img/the-shining-maze.webp]]
 
 I assume everyone reading this is familiar with those "Choose your own adventure" books that are still popular with kids today? The ones where as you read you reach a choice point where the narrative forks and gives you two possible pathways to continue. Depending on what you choose, you may have to jump ahead to the corresponding section later in the book, because books are laid out in linear fashion. Many of you will probably be familiar with the Black Mirror episode [**Bandersnatch**](https://en.wikipedia.org/wiki/Black_Mirror:_Bandersnatch) on Netflix (now deleted), which uses a similar principle in audiovisual media, or even Bear Grylls's Netflix show [**You vs. Wild**](https://www.netflix.com/title/81977118), which does the same.
 
@@ -18,7 +18,7 @@ In terms of the history of interactive media, it is initially useful to differen
 
 At the time of writing, there is a large and very active creative community online organized around hyperfiction. Good places to find out more are the [**People's Republic of Interactive Fiction**](https://pr-if.org/) at MIT (of which Nick Montfort is a founder member), or M.C. DeMarco's excellent [**blog and website**](https://mcdemarco.net/tools/).
 
-- the second, more familiar historical timeline taken by interactive media is what might be called the *Warcraft* trajectory of multi-player environments, which leads from MUDs (1980-1900s) to MMORPGs and MOBAs (Multiplayer Online Battle Arena). This includes not just online gaming but also real-world embodied practices derived from it, known as LARPing (Live-Action Roleplay).
+- the second, more familiar historical timeline taken by interactive media is what might be called the *Warcraft* trajectory of multi-player environments, which leads from MUDs (1980s-1990s) to MMORPGs and MOBAs (Multiplayer Online Battle Arena). This includes not just online gaming but also real-world embodied practices derived from it, known as LARPing (Live-Action Roleplay).
 
 Between MUDs and MOBAs, the 1990s was also the period of yet another acronym: MOOs, in fact an acronym of an acronym since it stands for "MUD, Object-Oriented" because of the modular coding language that was used for world-building. As we'll see, MOOs were one form of what became known as **virtual communities** (after Howard Rheingold's pathbreaking [**book of the same name**](https://www.rheingold.com/vc/book/)), which at the time also included Bulletin-Board Systems (BBS) such as the WELL in San Francisco or ECHO in New York. Whereas MUDs were primarily combat-based, MOOs were socially oriented, online spaces similar to bars or clubs where people from anywhere in the world with an internet connection could craft their own spaces and just hang out together in a text-based immersive environment (as we'll also see, it was not until later that these spaces would become graphics-based).
 
@@ -30,7 +30,7 @@ We're getting ahead of ourselves here but look-ahead is in fact one of the key p
 
 I look forward to hearing your thoughts about it, as well as on any of the preceding discussion, with you on Discord!
 
-> I don't want to make this a paradise-lost story, but the truth is that the definitions of interactivity used by the early researchers at MIT possessed a certain poignancy that seems to have become lost in the commercial translation. One of the best definitions was set forth by Andy Lippman, who described interaction as mutual and simultaneous activit on the part of both participants, usually working toward some goal - but, he added, not necessarily. Note that from the beginning of interaction research the idea of a common goal was already in question, and in that fact inheres interaction's vast ludic dimension.
+> I don't want to make this a paradise-lost story, but the truth is that the definitions of interactivity used by the early researchers at MIT possessed a certain poignancy that seems to have become lost in the commercial translation. One of the best definitions was set forth by Andy Lippman, who described interaction as mutual and simultaneous activity on the part of both participants, usually working toward some goal - but, he added, not necessarily. Note that from the beginning of interaction research the idea of a common goal was already in question, and in that fact inheres interaction's vast ludic dimension.
 >
 > There are five corollaries to Lippman's definition. One is **mutual interruptibility**, which means that each participant must be able to interrupt the other, mutually and simultaneously. Interaction, therefore, implies conversation, a complex back-and-forth exchange, the goal of which may change as the conversation unfolds.
 >
