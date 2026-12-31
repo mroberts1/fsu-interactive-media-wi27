@@ -4,7 +4,7 @@ title: W2b Adventure
 
 ![[jack-nicholson-maze.webp]]
 
-*Image: Jack Nicholson surveys a diorama of the maze at the Overlook Hotel in *The Shining* (Stanley Kubrick, 1980)*
+*Image: Jack Nicholson surveys a diorama of the maze at the Overlook Hotel in 'The Shining' (Stanley Kubrick, 1980)*
 
 I assume everyone reading this is familiar with those "Choose your own adventure" books that are still popular with kids today? The ones where as you read you reach a choice point where the narrative forks and gives you two possible pathways to continue. Depending on what you choose, you may have to jump ahead to the corresponding section later in the book, because books are laid out in linear fashion. Many of you will probably be familiar with the Black Mirror episode [**Bandersnatch**](https://en.wikipedia.org/wiki/Black_Mirror:_Bandersnatch) on Netflix (now deleted), which uses a similar principle in audiovisual media, or even Bear Grylls's Netflix show [**You vs. Wild**](https://www.netflix.com/title/81977118), which does the same.
 
