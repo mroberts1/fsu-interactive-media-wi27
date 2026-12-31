@@ -223,6 +223,8 @@ Agenda: [[w2a-dynabook|W2a Dynabook]]
 
 #### Thursday 31 December: Adventure
 
+Agenda: [[w2b-adventure|W2b Adventure]]
+
 Nick Montfort, excerpts from *Twisty Little Passages*:
 
 - "[Adventure and Its Ancestors](pdf/nick-montfort-adventure.pdf)" (ch. 3)

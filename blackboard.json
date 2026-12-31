@@ -30,6 +30,10 @@
     {
       "source": "agendas/w2a-dynabook",
       "title": "W2a Dynabook"
+    },
+    {
+      "source": "agendas/w2b-adventure",
+      "title": "W2b Adventure"
     }
   ],
   "assignments_folder_id": "_3900047_1",
